@@ -88,13 +88,13 @@ COCOeval on converted YOLO boxes and reports original-image size AP; it requires
 `pip install pycocotools` and is distinct from full COCO annotation evaluation.
 Incompatible splits and metric protocols are separated during aggregation.
 See [the protocol and exact-budget paired shuffle](docs/controlled_experiments.md).
-Historical paper accuracy, W4 file sizes and deployment FPS have **not** been
-remeasured using this corrected reference implementation.
-The [original manuscript-reported settings](docs/original_experiment_settings.yaml)
-are preserved as a provenance record, not an executable reproduction configuration.
-The author clarified that the original 151 FPS CSE result was **live**, including
-current-image analysis and bit-map construction. It was not a precomputed-map
-replay result. That measurement does not benchmark this corrected implementation.
+The revised manuscript reports 85.6% CSE mAP@0.5 (rounded to one decimal)
+for both the original configuration and the corrected-schedule re-evaluation.
+[arXiv v2, Sec. V-F](https://arxiv.org/abs/2511.12976v2) reports approximately
+127 FPS with per-frame map construction and 151 FPS with precomputed maps.
+The [provenance record](docs/original_experiment_settings.yaml) also preserves
+a later author account assigning 151 FPS to live inference. These are competing
+descriptions of the historical measurement; neither times this reference runner.
 
 ### Inference
 ```bash
@@ -281,8 +281,7 @@ python -m mcaq_yolo.scripts.m4_variation_gain \
 ### Live inference and optional map reuse
 
 The default forward pass computes morphology from the current C3/C4/C5 feature maps.
-Original paper throughput was measured in live mode; the following optional API
-serves repeated-input and controlled spatial-placement experiments.
+The following optional API serves repeated-input and controlled spatial-placement experiments.
 For repeated inference on an already known, identically preprocessed input,
 the model can explicitly consume precomputed per-scale maps:
 

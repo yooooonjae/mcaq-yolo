@@ -60,6 +60,16 @@ silently overwritten. A single prepared config can be run using
 | `layerwise` | replace each image/level map by its element-weighted mean |
 | `std` | channel-mean feature standard deviation per tile, normalized by its image maximum, followed by the same bit mapper |
 | `legacy` | original multiplicative temperature and budget schedule |
+| `legacy_no_temperature_annealing` (opt-in) | same as `legacy` with the temperature multiplier fixed at one |
+
+To test the temperature factor alone, pass
+`--variants legacy legacy_no_temperature_annealing` with the same base config
+and seeds. Both retain sample admission, legacy budget targets and warm-up.
+Appendix B Table VII reports 84.3 ± 0.5 mAP@0.5 (%, 95% CI) and adjusted
+p < 0.01 for the historical “w/o Temperature annealing” row. The new control
+defines a prospective comparison; it does not supply the historical run logs.
+Section V-E’s 85.6 versus 83.1 comparison removes the combined curriculum.
+The `sample_only` control instead disables the corrected precision curriculum.
 
 KD, initialization, batch size, optimizer and training duration are inherited.
 The four curriculum variants isolate the two switches. Precision-off also removes
@@ -115,8 +125,8 @@ For a grid-only comparison, run the same seeds, initialization and schedule with
 achieved bit budgets and per-level descriptor statistics; a common bit target
 alone does not guarantee equal achieved cost. Existing scalar `grid_size`
 configurations preserve uniform-grid behavior. Keep the saved resolved config
-beside its checkpoint to reproduce its grid policy during inference. Original
-paper accuracy and live throughput have not been remeasured with the new grids.
+beside its checkpoint to reproduce its grid policy during inference. The manuscript reports the same rounded CSE AP50 after re-evaluation;
+throughput with the revised grids requires a separate timing run.
 
 Every run saves `manifest.json` (configuration, package versions, source hashes,
 available input hashes), `resolved_config.yaml`, `history.jsonl`, `best.pt`,
@@ -184,7 +194,8 @@ endpoint inference histograms. These plots come from saved measurements.
 
 `legacy` checkpoints are selected by endpoint-inference validation mAP, with
 scheduled validation recorded separately. `final_policy_trained` is false for
-the legacy annealing path, which does not reach multiplier one; `schedule_completed`
+the default legacy annealing path, which does not reach multiplier one. The
+fixed-temperature control reports true once it trains past warm-up; `schedule_completed`
 indicates completion of its configured duration. The collector includes completed
 schedules and keeps both flags in seed-level records. Copy `resolved_config.yaml`
 beside `best.pt` when moving a trained control: inference automatically reloads

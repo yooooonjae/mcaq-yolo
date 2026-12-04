@@ -35,6 +35,25 @@ def test_curricula_can_be_disabled_independently(sample, precision):
     assert schedule.get_target_bits(1) == (8. if precision else 4.)
 
 
+def test_legacy_temperature_only_control_reaches_endpoint_after_warmup():
+    from mcaq_yolo.experiments import make_variant
+
+    def schedule(variant):
+        config = make_variant({}, variant, 7, 'run')['curriculum'].copy()
+        config.pop('enabled')
+        return CurriculumScheduler(**config)
+
+    legacy = schedule('legacy')
+    fixed = schedule('legacy_no_temperature_annealing')
+    for epoch in range(1, 301):
+        assert legacy.get_temperature(epoch) > fixed.get_temperature(epoch) == 1.
+        assert fixed.uses_endpoint_policy(epoch) == (epoch > 20)
+        assert not legacy.uses_endpoint_policy(epoch)
+        assert fixed.get_stage(epoch) == legacy.get_stage(epoch)
+        assert fixed.get_target_bits(epoch) == legacy.get_target_bits(epoch)
+        assert fixed.get_complexity_threshold(epoch) == legacy.get_complexity_threshold(epoch)
+
+
 def test_shuffling_unequal_tiles_preserves_histogram_and_element_budget():
     from mcaq_yolo.core.bit_allocation import apply_allocation_policy, tile_areas
     bits = torch.linspace(2, 8, 64).reshape(1, 8, 8).requires_grad_()
