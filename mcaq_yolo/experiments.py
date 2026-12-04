@@ -13,16 +13,22 @@ import yaml
 VARIANTS = ('both', 'neither', 'sample_only', 'precision_only', 'uniform',
             'shuffle', 'gate_off', 'layerwise', 'std', 'legacy')
 
+# Additional targeted control; keep the default training suite unchanged.
+LEGACY_NO_ANNEALING = 'legacy_no_temperature_annealing'
+
 
 def make_variant(base, variant, seed, output_dir):
-    if variant not in VARIANTS:
+    if variant not in (*VARIANTS, LEGACY_NO_ANNEALING):
         raise ValueError(f'unknown variant: {variant}')
     config = copy.deepcopy(base)
     config.update(seed=int(seed), output_dir=str(output_dir), experiment_variant=variant)
     c = config.setdefault('curriculum', {})
-    c.update(enabled=True, schedule_mode='legacy_multiply' if variant == 'legacy' else 'interpolate',
+    c.update(enabled=True, schedule_mode='legacy_multiply' if variant in ('legacy', LEGACY_NO_ANNEALING) else 'interpolate',
              sample_enabled=variant not in ('neither', 'precision_only'),
              precision_enabled=variant not in ('neither', 'sample_only'))
+    if variant == LEGACY_NO_ANNEALING:
+        # With the trainer's exponential law, T0=1 gives alpha(t)=1 at every epoch.
+        c['initial_temperature'] = 1.0
     q = config.setdefault('quantization', {})
     q.update(allocation_policy=variant if variant in ('uniform', 'shuffle', 'layerwise', 'std') else 'adaptive',
              smooth_transitions=variant != 'gate_off')
@@ -188,7 +194,7 @@ def main(argv=None):
     parser.add_argument('--teacher', help='local teacher .pt')
     parser.add_argument('--device')
     parser.add_argument('--seeds', nargs='+', type=int, default=[0, 1, 2, 3, 4])
-    parser.add_argument('--variants', nargs='+', choices=VARIANTS, default=list(VARIANTS))
+    parser.add_argument('--variants', nargs='+', choices=(*VARIANTS, LEGACY_NO_ANNEALING), default=list(VARIANTS))
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--plot-only', action='store_true', help='render bit diagnostics from saved histories')
