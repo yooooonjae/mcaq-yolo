@@ -194,7 +194,8 @@ endpoint inference histograms. These plots come from saved measurements.
 
 `legacy` checkpoints are selected by endpoint-inference validation mAP, with
 scheduled validation recorded separately. `final_policy_trained` is false for
-the legacy annealing path, which does not reach multiplier one; `schedule_completed`
+the default legacy annealing path, which does not reach multiplier one. The
+fixed-temperature control reports true once it trains past warm-up; `schedule_completed`
 indicates completion of its configured duration. The collector includes completed
 schedules and keeps both flags in seed-level records. Copy `resolved_config.yaml`
 beside `best.pt` when moving a trained control: inference automatically reloads

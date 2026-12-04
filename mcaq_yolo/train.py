@@ -1029,7 +1029,7 @@ class Trainer:
         endpoint_metrics = self.evaluate(quantize=True, temperature=1., precision_progress=1.,
                                          split=evaluation_split)
         result = dict(selected_epoch=best_epoch or self.epochs,
-                      final_policy_trained=(self.curriculum.model_precision_progress(self.epochs) == 1.),
+                      final_policy_trained=self.curriculum.uses_endpoint_policy(self.epochs),
                       schedule_completed=(self.epochs >= (self.epochs if self.curriculum.schedule_mode == 'legacy_multiply'
                                           else self.curriculum.transition_epochs)
                                           or not self.curriculum.precision_enabled),

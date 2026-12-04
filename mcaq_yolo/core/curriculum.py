@@ -217,6 +217,15 @@ class CurriculumScheduler:
             return None
         return self.get_precision_progress(epoch)
 
+    def uses_endpoint_policy(self, epoch: int) -> bool:
+        """Whether training uses the final allocation rule at this epoch."""
+        if self.get_stage(epoch) == 1:
+            return False
+        progress = self.model_precision_progress(epoch)
+        if progress is None:
+            return bool(self.get_temperature(epoch) == 1.0)
+        return progress == 1.0
+
     def step(self):
         """Advance to next epoch."""
         self.current_epoch += 1
