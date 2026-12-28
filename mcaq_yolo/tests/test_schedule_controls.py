@@ -157,11 +157,11 @@ def test_real_trainer_crosses_schedule_boundary_and_saves_control_evidence(tmp_p
     from mcaq_yolo.train import Trainer
     weights = tmp_path / 'initial.pt'
     YOLO('yolov8n.yaml').save(weights)
-    for split in ('train', 'val'):
+    for split_id, split in enumerate(('train', 'val')):
         (tmp_path / 'images' / split).mkdir(parents=True)
         (tmp_path / 'labels' / split).mkdir(parents=True)
         for i in range(2):
-            rng = np.random.default_rng(i)
+            rng = np.random.default_rng([split_id, i])
             Image.fromarray(rng.integers(0, 256, (64, 64, 3), dtype=np.uint8)).save(tmp_path / 'images' / split / f'{i}.png')
             (tmp_path / 'labels' / split / f'{i}.txt').write_text('0 0.5 0.5 0.3 0.3\n')
     data = tmp_path / 'data.yaml'

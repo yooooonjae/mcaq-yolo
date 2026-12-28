@@ -411,13 +411,12 @@ class Trainer:
             self.test_dataset = build_yolo_dataset(
                 cfg=cfg_ns, img_path=resolve_paths(test_img_rel), batch=self.batch_size,
                 data=data_dict, mode='val', rect=True, stride=32)
-            test_files = {os.path.normcase(str(Path(p).resolve())) for p in self.test_dataset.im_files}
-            for split, dataset in [('train', train_dataset), ('val', val_dataset)]:
-                files = {os.path.normcase(str(Path(p).resolve())) for p in dataset.im_files}
-                overlap = test_files & files
-                if overlap:
-                    raise ValueError(f'{split}/test image paths overlap ({len(overlap)} images); '
-                                     'configure a disjoint held-out test split')
+
+        from .utils.dataset_index import build_dataset_index
+        datasets = {'train': train_dataset, 'val': val_dataset}
+        if self.test_dataset is not None:
+            datasets['test'] = self.test_dataset
+        self.dataset_index = build_dataset_index(datasets)
 
         return train_dataset, val_dataset
 
@@ -944,10 +943,7 @@ class Trainer:
         history_path = self.output_dir / 'history.jsonl'
         if history_path.exists():
             raise FileExistsError(f'{history_path} already exists; use a fresh output directory')
-        datasets = {'train': self.train_dataset, 'val': self.val_dataset}
-        if self.test_dataset is not None:
-            datasets['test'] = self.test_dataset
-        write_manifest(self.config, self.output_dir, self.model, datasets)
+        write_manifest(self.config, self.output_dir, self.model, dataset_index=self.dataset_index)
         (self.output_dir / 'resolved_config.yaml').write_text(
             yaml.safe_dump(self.config, sort_keys=False), encoding='utf-8')
         best_map = -1.0

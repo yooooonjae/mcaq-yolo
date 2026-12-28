@@ -9,6 +9,8 @@ import platform
 import statistics
 import yaml
 
+from .utils.dataset_index import build_dataset_index, file_hash
+
 
 VARIANTS = ('both', 'neither', 'sample_only', 'precision_only', 'uniform',
             'shuffle', 'gate_off', 'layerwise', 'std', 'legacy')
@@ -35,18 +37,7 @@ def make_variant(base, variant, seed, output_dir):
     return config
 
 
-def file_hash(path):
-    path = Path(path)
-    if not path.is_file():
-        return None
-    digest = hashlib.sha256()
-    with path.open('rb') as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def write_manifest(config, output_dir, model=None, datasets=None):
+def write_manifest(config, output_dir, model=None, datasets=None, *, dataset_index=None):
     import torch
     import ultralytics
     root = Path(__file__).resolve().parent
@@ -69,14 +60,11 @@ def write_manifest(config, output_dir, model=None, datasets=None):
                                  allocation_policy=model.allocation_policy,
                                  gate=model.smooth_transitions,
                                  descriptor_backend=model.complexity_analyzer.metric_backend)
-    if datasets:
-        index = {}
-        for split, dataset in datasets.items():
-            index[split] = [dict(image=str(Path(image).resolve()), label=str(Path(label).resolve()),
-                                 label_sha256=file_hash(label))
-                            for image, label in zip(dataset.im_files, dataset.label_files)]
+    if dataset_index is None and datasets:
+        dataset_index = build_dataset_index(datasets)
+    if dataset_index is not None:
         index_path = Path(output_dir, 'dataset_index.json')
-        index_path.write_text(json.dumps(index, indent=2), encoding='utf-8')
+        index_path.write_text(json.dumps(dataset_index, indent=2), encoding='utf-8')
         manifest['dataset_index_sha256'] = file_hash(index_path)
     Path(output_dir, 'manifest.json').write_text(json.dumps(manifest, indent=2, default=str), encoding='utf-8')
 
@@ -235,10 +223,7 @@ def main(argv=None):
         base['output_dir'] = str(root)
         trainer = Trainer(base)
         trainer.model.load_state_dict(torch.load(args.paired_checkpoint, map_location=trainer.device, weights_only=True))
-        datasets = {'train': trainer.train_dataset, 'val': trainer.val_dataset}
-        if trainer.test_dataset is not None:
-            datasets['test'] = trainer.test_dataset
-        write_manifest(trainer.config, root, trainer.model, datasets)
+        write_manifest(trainer.config, root, trainer.model, dataset_index=trainer.dataset_index)
         split = 'test' if trainer.test_loader is not None else 'val'
         reference = trainer.evaluate(precision_progress=1., split=split)
         shuffled = trainer.evaluate(precision_progress=1., paired_shuffle=True, split=split)
