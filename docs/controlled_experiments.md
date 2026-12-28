@@ -203,3 +203,48 @@ indicates completion of its configured duration. The collector includes complete
 schedules and keeps both flags in seed-level records. Copy `resolved_config.yaml`
 beside `best.pt` when moving a trained control: inference automatically reloads
 its allocation/gate/seed settings and requires a strict state match.
+
+### Paired seed inference
+
+```bash
+python -m mcaq_yolo.experiments --output-dir outputs/schedule_controls \
+  --paired-stats --baseline both --controls uniform shuffle gate_off layerwise std
+```
+
+The separate strict collector reads completed runs' original
+`result.json`, `manifest.json`, and `dataset_index.json` into
+`paired_statistics.json`. It pairs identical integer seeds within the same
+source, environment versions, initialization fingerprints, dataset index,
+evaluation protocol/split and non-treatment configuration. Only the documented
+variant switches are ignored for matching; the targeted legacy/no-annealing
+contrast requires temperatures 10 and 1 respectively. Missing or changed
+provenance, incomplete schedules, unmatched seeds, unavailable metrics, and
+different cohorts are exposed rather than silently pooled. Archived results
+without these fingerprints cannot be used for inference without the original
+run artifacts.
+
+Differences are **baseline minus control**, on AP's [0,1] scale. For independent
+seed pairs with approximately normal differences, the report gives the mean,
+sample SD and ordinary two-sided paired Student t-test p-value and 95% t
+confidence interval. Insufficient or exactly zero-variance differences are
+reported descriptively, without a p-value/CI. These are conditional on the
+fixed dataset; they are not image-level bootstrap intervals, nor evidence of
+cross-dataset generalization. With few seeds, inference is exploratory.
+Benjamini-Hochberg adjusted p-values span all available contrast × AP metric
+tests in the invocation; the 95% intervals themselves are unadjusted. The
+dependence between overlapping metrics and shared baselines must be considered;
+pre-specify the contrasts/metrics intended for confirmation.
+For a Table V-style AP50-only family, add `--metrics mAP50` to the command;
+the default includes all five AP metrics. Paper Appendix C describes
+10,000-resample BCa intervals per configuration; our paired Student t intervals
+instead estimate the mean **within-seed contrast**. The estimands and methods
+differ; these are not a reproduction or replacement of those BCa intervals.
+
+The report separately compares achieved element-weighted mean bits, per paired
+seed, against `--bit-tolerance` (default 0.1 absolute bits). A contrast whose
+budget differs cannot isolate placement from a total precision-budget change,
+even with a shared target setting. Matching means alone does not establish equal
+bit distributions, latency, packed storage, or memory. Report selection methods
+and final-policy flags alongside each effect. Validation-only, historical,
+synthetic, and incomplete-schedule observations cannot establish Table V/VI
+deployment or benchmark accuracy claims.

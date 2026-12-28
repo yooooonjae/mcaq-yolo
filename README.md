@@ -87,7 +87,8 @@ wall time accompany AP50 and AP50:95. The optional `coco_bbox` protocol uses
 COCOeval on converted YOLO boxes and reports original-image size AP; it requires
 `pip install pycocotools` and is distinct from full COCO annotation evaluation.
 Incompatible splits and metric protocols are separated during aggregation.
-See [the protocol and exact-budget paired shuffle](docs/controlled_experiments.md).
+See [the protocol and exact-budget paired shuffle](docs/controlled_experiments.md)
+and [the CPU validation scope and paper crosswalk](docs/cpu_validation.md).
 [arXiv v3, Tables II and VI](https://arxiv.org/html/2511.12976v3) reports
 85.6% CSE AP50, about 127 FPS with per-frame map construction, and 151 FPS
 when reusing precomputed image-specific maps. These are **paper results**,
