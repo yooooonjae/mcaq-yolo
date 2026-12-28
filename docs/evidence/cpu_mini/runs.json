@@ -1,0 +1,1676 @@
+{
+  "both/seed_11": {
+    "result": {
+      "selected_epoch": 2,
+      "final_policy_trained": true,
+      "schedule_completed": true,
+      "selection_policy": "integer_endpoint",
+      "selection_split": "val",
+      "selection_metric": "mAP50",
+      "selection_method": "validation_mAP50",
+      "selection_mAP50": 0.0,
+      "evaluation_split": "test",
+      "evaluation_scope": "held_out_test",
+      "training_effort": {
+        "processed_samples": 60,
+        "optimizer_updates": 15,
+        "training_wall_seconds": 2.703566218999981
+      },
+      "evaluation": {
+        "mAP50": 0.0,
+        "mAP50_95": 0.0,
+        "AP_small": null,
+        "AP_medium": null,
+        "AP_large": null,
+        "protocol": "reference_voc",
+        "protocol_details": {
+          "evaluator": "mcaq_yolo.utils.evaluation.compute_map",
+          "iou_thresholds": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.8999999999999999,
+            0.95
+          ],
+          "interpolation": "VOC all-point precision envelope",
+          "categories_without_ground_truth": "included_as_zero",
+          "area_coordinates": "provided pixel coordinates",
+          "size_ap_available": false,
+          "official_coco_annotations": false
+        },
+        "val_loss": 34.09391784667969,
+        "detection_loss": 34.09391784667969,
+        "split": "test",
+        "processed_samples": 6,
+        "metrics_computed": true,
+        "bit_diagnostics": {
+          "policy_mean_bits": 5.0,
+          "element_mean_bits": 5.0,
+          "target_bits": 4.0,
+          "target_gap": 1.0,
+          "levels": {
+            "4": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 384,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 384,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6016680537723005,
+                  "std": 0.007670929704755066,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 5.276522852907621e-15,
+                  "std": 4.6436304466580555e-15,
+                  "zero_fraction": 0.013020833333333334
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 65536.0,
+              "bit_map_tensor_bytes_per_image": 256.0,
+              "ideal_bit_payload_bytes_per_image": 10240.0,
+              "complexity": {
+                "mean": 0.5972690751465658,
+                "std": 0.0036831330525848977,
+                "zero_fraction": 0.0
+              }
+            },
+            "6": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 96,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 96,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 5.053683166389433e-15,
+                  "std": 5.109060872778931e-15,
+                  "zero_fraction": 0.020833333333333332
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 32768.0,
+              "bit_map_tensor_bytes_per_image": 64.0,
+              "ideal_bit_payload_bytes_per_image": 5120.0,
+              "complexity": {
+                "mean": 0.5975703001022339,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "9": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 24,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 24,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 2.483755840611048e-15,
+                  "std": 1.3861665811936564e-15,
+                  "zero_fraction": 0.0
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 16384.0,
+              "bit_map_tensor_bytes_per_image": 16.0,
+              "ideal_bit_payload_bytes_per_image": 2560.0,
+              "complexity": {
+                "mean": 0.5975702404975891,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            }
+          }
+        }
+      },
+      "checkpoint_sha256": "adf7904c94dcfab75a6d6e6d30220a7cf6a57f56cf4ae4704593ad05c80f3ec0",
+      "backend": "floating_point_qdq",
+      "weights": "floating_point"
+    },
+    "history_summary": [
+      {
+        "epoch": 1,
+        "stage": 1,
+        "quantize": false,
+        "precision_progress": 0.0,
+        "target_bits": 8.0,
+        "loss": 58.16667811075846,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 8.0,
+        "training_element_mean_bits": 8.0
+      },
+      {
+        "epoch": 2,
+        "stage": 2,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 48.150699615478516,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.857613881429036,
+        "training_element_mean_bits": 6.408761524018788
+      },
+      {
+        "epoch": 3,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 42.18090311686198,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.8549023734198675,
+        "training_element_mean_bits": 6.406198471311539
+      },
+      {
+        "epoch": 4,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 32.352219899495445,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.8526811599731445,
+        "training_element_mean_bits": 6.4040265562673095
+      },
+      {
+        "epoch": 5,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 29.941258748372395,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.8508054945204,
+        "training_element_mean_bits": 6.401400086740968
+      }
+    ]
+  },
+  "both/seed_3": {
+    "result": {
+      "selected_epoch": 2,
+      "final_policy_trained": true,
+      "schedule_completed": true,
+      "selection_policy": "integer_endpoint",
+      "selection_split": "val",
+      "selection_metric": "mAP50",
+      "selection_method": "validation_mAP50",
+      "selection_mAP50": 0.0,
+      "evaluation_split": "test",
+      "evaluation_scope": "held_out_test",
+      "training_effort": {
+        "processed_samples": 60,
+        "optimizer_updates": 15,
+        "training_wall_seconds": 2.531678971999952
+      },
+      "evaluation": {
+        "mAP50": 0.0,
+        "mAP50_95": 0.0,
+        "AP_small": null,
+        "AP_medium": null,
+        "AP_large": null,
+        "protocol": "reference_voc",
+        "protocol_details": {
+          "evaluator": "mcaq_yolo.utils.evaluation.compute_map",
+          "iou_thresholds": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.8999999999999999,
+            0.95
+          ],
+          "interpolation": "VOC all-point precision envelope",
+          "categories_without_ground_truth": "included_as_zero",
+          "area_coordinates": "provided pixel coordinates",
+          "size_ap_available": false,
+          "official_coco_annotations": false
+        },
+        "val_loss": 34.09522771835327,
+        "detection_loss": 34.09522771835327,
+        "split": "test",
+        "processed_samples": 6,
+        "metrics_computed": true,
+        "bit_diagnostics": {
+          "policy_mean_bits": 5.0,
+          "element_mean_bits": 5.0,
+          "target_bits": 4.0,
+          "target_gap": 1.0,
+          "levels": {
+            "4": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 384,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 384,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6012760875746608,
+                  "std": 0.010834161253662662,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 3.3910952749553283e-15,
+                  "std": 3.3752857101724557e-15,
+                  "zero_fraction": 0.0234375
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 65536.0,
+              "bit_map_tensor_bytes_per_image": 256.0,
+              "ideal_bit_payload_bytes_per_image": 10240.0,
+              "complexity": {
+                "mean": 0.7748995064757764,
+                "std": 0.002285577111401436,
+                "zero_fraction": 0.0
+              }
+            },
+            "6": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 96,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 96,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 5.3897135597151075e-15,
+                  "std": 5.11519530920946e-15,
+                  "zero_fraction": 0.0
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 32768.0,
+              "bit_map_tensor_bytes_per_image": 64.0,
+              "ideal_bit_payload_bytes_per_image": 5120.0,
+              "complexity": {
+                "mean": 0.7753615975379944,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "9": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 24,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 24,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 4.511003838988022e-15,
+                  "std": 4.086855476236723e-15,
+                  "zero_fraction": 0.0
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 16384.0,
+              "bit_map_tensor_bytes_per_image": 16.0,
+              "ideal_bit_payload_bytes_per_image": 2560.0,
+              "complexity": {
+                "mean": 0.7753614783287048,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            }
+          }
+        }
+      },
+      "checkpoint_sha256": "3e88756ec84656d0e62163f832884c983b982f082fecab6c1fca65cb7ad967be",
+      "backend": "floating_point_qdq",
+      "weights": "floating_point"
+    },
+    "history_summary": [
+      {
+        "epoch": 1,
+        "stage": 1,
+        "quantize": false,
+        "precision_progress": 0.0,
+        "target_bits": 8.0,
+        "loss": 58.333621978759766,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 8.0,
+        "training_element_mean_bits": 8.0
+      },
+      {
+        "epoch": 2,
+        "stage": 2,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 49.18913650512695,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 6.195720831553142,
+        "training_element_mean_bits": 6.555780097921058
+      },
+      {
+        "epoch": 3,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 41.37861887613932,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.9636185963948565,
+        "training_element_mean_bits": 6.477232130746993
+      },
+      {
+        "epoch": 4,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 38.18185297648112,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.785381846957737,
+        "training_element_mean_bits": 6.274258083767361
+      },
+      {
+        "epoch": 5,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 34.93857447306315,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.769130388895671,
+        "training_element_mean_bits": 6.234617949793578
+      }
+    ]
+  },
+  "both/seed_7": {
+    "result": {
+      "selected_epoch": 2,
+      "final_policy_trained": true,
+      "schedule_completed": true,
+      "selection_policy": "integer_endpoint",
+      "selection_split": "val",
+      "selection_metric": "mAP50",
+      "selection_method": "validation_mAP50",
+      "selection_mAP50": 0.0,
+      "evaluation_split": "test",
+      "evaluation_scope": "held_out_test",
+      "training_effort": {
+        "processed_samples": 60,
+        "optimizer_updates": 15,
+        "training_wall_seconds": 2.603472561999922
+      },
+      "evaluation": {
+        "mAP50": 0.0,
+        "mAP50_95": 0.0,
+        "AP_small": null,
+        "AP_medium": null,
+        "AP_large": null,
+        "protocol": "reference_voc",
+        "protocol_details": {
+          "evaluator": "mcaq_yolo.utils.evaluation.compute_map",
+          "iou_thresholds": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.8999999999999999,
+            0.95
+          ],
+          "interpolation": "VOC all-point precision envelope",
+          "categories_without_ground_truth": "included_as_zero",
+          "area_coordinates": "provided pixel coordinates",
+          "size_ap_available": false,
+          "official_coco_annotations": false
+        },
+        "val_loss": 34.0896577835083,
+        "detection_loss": 34.0896577835083,
+        "split": "test",
+        "processed_samples": 6,
+        "metrics_computed": true,
+        "bit_diagnostics": {
+          "policy_mean_bits": 5.0,
+          "element_mean_bits": 5.0,
+          "target_bits": 4.0,
+          "target_gap": 1.0,
+          "levels": {
+            "4": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 384,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 384,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 6.636690618363102e-15,
+                  "std": 5.904732294833436e-15,
+                  "zero_fraction": 0.010416666666666666
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 65536.0,
+              "bit_map_tensor_bytes_per_image": 256.0,
+              "ideal_bit_payload_bytes_per_image": 10240.0,
+              "complexity": {
+                "mean": 0.25684893131256104,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "6": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 96,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 96,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 4.469117495057666e-15,
+                  "std": 3.994274185388828e-15,
+                  "zero_fraction": 0.010416666666666666
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 32768.0,
+              "bit_map_tensor_bytes_per_image": 64.0,
+              "ideal_bit_payload_bytes_per_image": 5120.0,
+              "complexity": {
+                "mean": 0.25684893131256104,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "9": {
+              "min_bits": 5.0,
+              "mean_bits": 5.0,
+              "max_bits": 5.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 5.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 24,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 24,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 2.880291491424991e-15,
+                  "std": 2.9346029015969253e-15,
+                  "zero_fraction": 0.08333333333333333
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 16384.0,
+              "bit_map_tensor_bytes_per_image": 16.0,
+              "ideal_bit_payload_bytes_per_image": 2560.0,
+              "complexity": {
+                "mean": 0.25684893131256104,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            }
+          }
+        }
+      },
+      "checkpoint_sha256": "cb6ffde93b0ff4ae3e791b4566e8e30ea4163a30e91432e547b5ef3b1816af7c",
+      "backend": "floating_point_qdq",
+      "weights": "floating_point"
+    },
+    "history_summary": [
+      {
+        "epoch": 1,
+        "stage": 1,
+        "quantize": false,
+        "precision_progress": 0.0,
+        "target_bits": 8.0,
+        "loss": 58.81740061442057,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 8.0,
+        "training_element_mean_bits": 8.0
+      },
+      {
+        "epoch": 2,
+        "stage": 2,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 49.6425895690918,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 6.12711238861084,
+        "training_element_mean_bits": 5.722038450695219
+      },
+      {
+        "epoch": 3,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 40.39189529418945,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 6.09674416648017,
+        "training_element_mean_bits": 5.690267653692336
+      },
+      {
+        "epoch": 4,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 37.0527712504069,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.862433486514621,
+        "training_element_mean_bits": 5.467615077104518
+      },
+      {
+        "epoch": 5,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 35.27905527750651,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 5.855476538340251,
+        "training_element_mean_bits": 5.461952915898076
+      }
+    ]
+  },
+  "uniform/seed_11": {
+    "result": {
+      "selected_epoch": 2,
+      "final_policy_trained": true,
+      "schedule_completed": true,
+      "selection_policy": "integer_endpoint",
+      "selection_split": "val",
+      "selection_metric": "mAP50",
+      "selection_method": "validation_mAP50",
+      "selection_mAP50": 0.0,
+      "evaluation_split": "test",
+      "evaluation_scope": "held_out_test",
+      "training_effort": {
+        "processed_samples": 60,
+        "optimizer_updates": 15,
+        "training_wall_seconds": 2.514981692000049
+      },
+      "evaluation": {
+        "mAP50": 0.0,
+        "mAP50_95": 0.0,
+        "AP_small": null,
+        "AP_medium": null,
+        "AP_large": null,
+        "protocol": "reference_voc",
+        "protocol_details": {
+          "evaluator": "mcaq_yolo.utils.evaluation.compute_map",
+          "iou_thresholds": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.8999999999999999,
+            0.95
+          ],
+          "interpolation": "VOC all-point precision envelope",
+          "categories_without_ground_truth": "included_as_zero",
+          "area_coordinates": "provided pixel coordinates",
+          "size_ap_available": false,
+          "official_coco_annotations": false
+        },
+        "val_loss": 34.093207359313965,
+        "detection_loss": 34.093207359313965,
+        "split": "test",
+        "processed_samples": 6,
+        "metrics_computed": true,
+        "bit_diagnostics": {
+          "policy_mean_bits": 4.0,
+          "element_mean_bits": 4.0,
+          "target_bits": 4.0,
+          "target_gap": 0.0,
+          "levels": {
+            "4": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 384,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 384,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6012760875746608,
+                  "std": 0.010834161253662662,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 4.803828775740149e-15,
+                  "std": 4.175841960568002e-15,
+                  "zero_fraction": 0.028645833333333332
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 65536.0,
+              "bit_map_tensor_bytes_per_image": 256.0,
+              "ideal_bit_payload_bytes_per_image": 8192.0,
+              "complexity": {
+                "mean": 0.736149192477266,
+                "std": 0.002702227580592761,
+                "zero_fraction": 0.0
+              }
+            },
+            "6": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 96,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 96,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 5.038215215395307e-15,
+                  "std": 5.012333084511961e-15,
+                  "zero_fraction": 0.03125
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 32768.0,
+              "bit_map_tensor_bytes_per_image": 64.0,
+              "ideal_bit_payload_bytes_per_image": 4096.0,
+              "complexity": {
+                "mean": 0.7366399168968201,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "9": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 24,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 24,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 2.4171700159387557e-15,
+                  "std": 1.9242788395718e-15,
+                  "zero_fraction": 0.0
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 16384.0,
+              "bit_map_tensor_bytes_per_image": 16.0,
+              "ideal_bit_payload_bytes_per_image": 2048.0,
+              "complexity": {
+                "mean": 0.7366399168968201,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            }
+          }
+        }
+      },
+      "checkpoint_sha256": "8d6c436dc5a22ec46c1adde81d06bfe2e2e0dd4c7f0979823fbb0a4a5e4f9859",
+      "backend": "floating_point_qdq",
+      "weights": "floating_point"
+    },
+    "history_summary": [
+      {
+        "epoch": 1,
+        "stage": 1,
+        "quantize": false,
+        "precision_progress": 0.0,
+        "target_bits": 8.0,
+        "loss": 58.16667811075846,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 8.0,
+        "training_element_mean_bits": 8.0
+      },
+      {
+        "epoch": 2,
+        "stage": 2,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 48.25607045491537,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 3,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 41.482295989990234,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 4,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 32.98166529337565,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 5,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 30.943302790323894,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      }
+    ]
+  },
+  "uniform/seed_3": {
+    "result": {
+      "selected_epoch": 2,
+      "final_policy_trained": true,
+      "schedule_completed": true,
+      "selection_policy": "integer_endpoint",
+      "selection_split": "val",
+      "selection_metric": "mAP50",
+      "selection_method": "validation_mAP50",
+      "selection_mAP50": 0.0,
+      "evaluation_split": "test",
+      "evaluation_scope": "held_out_test",
+      "training_effort": {
+        "processed_samples": 60,
+        "optimizer_updates": 15,
+        "training_wall_seconds": 2.426880429999983
+      },
+      "evaluation": {
+        "mAP50": 0.0,
+        "mAP50_95": 0.0,
+        "AP_small": null,
+        "AP_medium": null,
+        "AP_large": null,
+        "protocol": "reference_voc",
+        "protocol_details": {
+          "evaluator": "mcaq_yolo.utils.evaluation.compute_map",
+          "iou_thresholds": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.8999999999999999,
+            0.95
+          ],
+          "interpolation": "VOC all-point precision envelope",
+          "categories_without_ground_truth": "included_as_zero",
+          "area_coordinates": "provided pixel coordinates",
+          "size_ap_available": false,
+          "official_coco_annotations": false
+        },
+        "val_loss": 34.09514045715332,
+        "detection_loss": 34.09514045715332,
+        "split": "test",
+        "processed_samples": 6,
+        "metrics_computed": true,
+        "bit_diagnostics": {
+          "policy_mean_bits": 4.0,
+          "element_mean_bits": 4.0,
+          "target_bits": 4.0,
+          "target_gap": 0.0,
+          "levels": {
+            "4": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 384,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 384,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 4.2296533752280335e-15,
+                  "std": 4.041396180915555e-15,
+                  "zero_fraction": 0.044270833333333336
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 65536.0,
+              "bit_map_tensor_bytes_per_image": 256.0,
+              "ideal_bit_payload_bytes_per_image": 8192.0,
+              "complexity": {
+                "mean": 0.8180429935455322,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "6": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 96,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 96,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 4.054374024009544e-15,
+                  "std": 3.950901951839571e-15,
+                  "zero_fraction": 0.03125
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 32768.0,
+              "bit_map_tensor_bytes_per_image": 64.0,
+              "ideal_bit_payload_bytes_per_image": 4096.0,
+              "complexity": {
+                "mean": 0.818043053150177,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "9": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 24,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 24,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 2.9134680779030475e-15,
+                  "std": 2.6703749401139765e-15,
+                  "zero_fraction": 0.041666666666666664
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 16384.0,
+              "bit_map_tensor_bytes_per_image": 16.0,
+              "ideal_bit_payload_bytes_per_image": 2048.0,
+              "complexity": {
+                "mean": 0.8180429935455322,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            }
+          }
+        }
+      },
+      "checkpoint_sha256": "629018e4b43a1d58c48c7f19b5ab21a8b2152343a92e61f3b8ad4dde7e1d007f",
+      "backend": "floating_point_qdq",
+      "weights": "floating_point"
+    },
+    "history_summary": [
+      {
+        "epoch": 1,
+        "stage": 1,
+        "quantize": false,
+        "precision_progress": 0.0,
+        "target_bits": 8.0,
+        "loss": 58.333621978759766,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 8.0,
+        "training_element_mean_bits": 8.0
+      },
+      {
+        "epoch": 2,
+        "stage": 2,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 48.329079945882164,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 3,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 40.62035115559896,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 4,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 35.56214396158854,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 5,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 33.8709348042806,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      }
+    ]
+  },
+  "uniform/seed_7": {
+    "result": {
+      "selected_epoch": 2,
+      "final_policy_trained": true,
+      "schedule_completed": true,
+      "selection_policy": "integer_endpoint",
+      "selection_split": "val",
+      "selection_metric": "mAP50",
+      "selection_method": "validation_mAP50",
+      "selection_mAP50": 0.0,
+      "evaluation_split": "test",
+      "evaluation_scope": "held_out_test",
+      "training_effort": {
+        "processed_samples": 60,
+        "optimizer_updates": 15,
+        "training_wall_seconds": 2.752556034999941
+      },
+      "evaluation": {
+        "mAP50": 0.0,
+        "mAP50_95": 0.0,
+        "AP_small": null,
+        "AP_medium": null,
+        "AP_large": null,
+        "protocol": "reference_voc",
+        "protocol_details": {
+          "evaluator": "mcaq_yolo.utils.evaluation.compute_map",
+          "iou_thresholds": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.8999999999999999,
+            0.95
+          ],
+          "interpolation": "VOC all-point precision envelope",
+          "categories_without_ground_truth": "included_as_zero",
+          "area_coordinates": "provided pixel coordinates",
+          "size_ap_available": false,
+          "official_coco_annotations": false
+        },
+        "val_loss": 34.08988285064697,
+        "detection_loss": 34.08988285064697,
+        "split": "test",
+        "processed_samples": 6,
+        "metrics_computed": true,
+        "bit_diagnostics": {
+          "policy_mean_bits": 4.0,
+          "element_mean_bits": 4.0,
+          "target_bits": 4.0,
+          "target_gap": 0.0,
+          "levels": {
+            "4": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 384,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 384,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 6.0813622656160265e-15,
+                  "std": 5.3811189021368344e-15,
+                  "zero_fraction": 0.0078125
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 65536.0,
+              "bit_map_tensor_bytes_per_image": 256.0,
+              "ideal_bit_payload_bytes_per_image": 8192.0,
+              "complexity": {
+                "mean": 0.1603807508945465,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "6": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 96,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 96,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 5.3767754137901136e-15,
+                  "std": 5.206079743203787e-15,
+                  "zero_fraction": 0.020833333333333332
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 32768.0,
+              "bit_map_tensor_bytes_per_image": 64.0,
+              "ideal_bit_payload_bytes_per_image": 4096.0,
+              "complexity": {
+                "mean": 0.1603807657957077,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            },
+            "9": {
+              "min_bits": 4.0,
+              "mean_bits": 4.0,
+              "max_bits": 4.0,
+              "saturated_max_fraction": 0.0,
+              "element_mean_bits": 4.0,
+              "histogram": {
+                "2": 0,
+                "3": 0,
+                "4": 24,
+                "5": 0,
+                "6": 0,
+                "7": 0,
+                "8": 0
+              },
+              "tiles": 24,
+              "descriptors": {
+                "fractal": {
+                  "mean": 0.5,
+                  "std": 0.0,
+                  "zero_fraction": 0.0,
+                  "fallback_value_fraction": 1.0
+                },
+                "texture": {
+                  "mean": 0.6020600199699402,
+                  "std": 0.0,
+                  "zero_fraction": 0.0
+                },
+                "gradient": {
+                  "mean": 2.4945684985270647e-15,
+                  "std": 1.8287410104416284e-15,
+                  "zero_fraction": 0.0
+                },
+                "edge": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                },
+                "contour": {
+                  "mean": 0.0,
+                  "std": 0.0,
+                  "zero_fraction": 1.0
+                }
+              },
+              "qdq_tensor_bytes_per_image": 16384.0,
+              "bit_map_tensor_bytes_per_image": 16.0,
+              "ideal_bit_payload_bytes_per_image": 2048.0,
+              "complexity": {
+                "mean": 0.1603807508945465,
+                "std": 0.0,
+                "zero_fraction": 0.0
+              }
+            }
+          }
+        }
+      },
+      "checkpoint_sha256": "fc9da762612f861d818694edf5e5df6cec2b0aed43477a44e8e63621a426a8d8",
+      "backend": "floating_point_qdq",
+      "weights": "floating_point"
+    },
+    "history_summary": [
+      {
+        "epoch": 1,
+        "stage": 1,
+        "quantize": false,
+        "precision_progress": 0.0,
+        "target_bits": 8.0,
+        "loss": 58.81740061442057,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 8.0,
+        "training_element_mean_bits": 8.0
+      },
+      {
+        "epoch": 2,
+        "stage": 2,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 49.30828094482422,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 3,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 39.785027821858726,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 4,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 37.53578758239746,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      },
+      {
+        "epoch": 5,
+        "stage": 3,
+        "quantize": true,
+        "precision_progress": 1.0,
+        "target_bits": 4.0,
+        "loss": 33.51269340515137,
+        "validation_mAP50": 0.0,
+        "training_policy_mean_bits": 4.0,
+        "training_element_mean_bits": 4.0
+      }
+    ]
+  }
+}

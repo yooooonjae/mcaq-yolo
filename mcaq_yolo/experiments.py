@@ -185,11 +185,24 @@ def main(argv=None):
     parser.add_argument('--variants', nargs='+', choices=(*VARIANTS, LEGACY_NO_ANNEALING), default=list(VARIANTS))
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--collect-only', action='store_true')
+    parser.add_argument('--paired-stats', action='store_true', help='compare completed, provenance-matched runs by seed')
+    parser.add_argument('--baseline', choices=(*VARIANTS, LEGACY_NO_ANNEALING), default='both')
+    parser.add_argument('--controls', nargs='+', choices=(*VARIANTS, LEGACY_NO_ANNEALING))
+    parser.add_argument('--metrics', nargs='+', choices=('mAP50', 'mAP50_95', 'AP_small', 'AP_medium', 'AP_large'),
+                        help='pre-specified paired accuracy metrics in the BH family (default all)')
+    parser.add_argument('--bit-tolerance', type=float, default=.1, help='absolute achieved element-mean-bit tolerance')
     parser.add_argument('--plot-only', action='store_true', help='render bit diagnostics from saved histories')
     parser.add_argument('--paired-checkpoint', help='evaluate fixed-map shuffle on an adaptive checkpoint; no training')
     args = parser.parse_args(argv)
     root = Path(args.output_dir).resolve()
     root.mkdir(parents=True, exist_ok=True)
+    if args.paired_stats:
+        from .utils.paired_statistics import compare_runs
+        report = compare_runs(root, args.baseline, args.controls, args.bit_tolerance, args.metrics)
+        path = root / 'paired_statistics.json'
+        path.write_text(json.dumps(report, indent=2, allow_nan=False), encoding='utf-8')
+        print(path)
+        return
     if args.plot_only:
         for path in plot_histories(root):
             print(path)

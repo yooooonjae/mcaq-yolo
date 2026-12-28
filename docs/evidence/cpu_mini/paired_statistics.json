@@ -1,0 +1,553 @@
+{
+  "baseline": "both",
+  "controls": [
+    "uniform"
+  ],
+  "metrics": [
+    "mAP50",
+    "mAP50_95",
+    "AP_small",
+    "AP_medium",
+    "AP_large"
+  ],
+  "bit_tolerance": 0.1,
+  "method": "paired Student t, two-sided; 95% unadjusted t CI of mean baseline-minus-control seed differences",
+  "inference_scope": "Independent seed pairs, approximately normal differences; conditional on fixed dataset and protocol. Small n is exploratory.",
+  "multiple_testing": "Benjamini-Hochberg across all available contrast \u00d7 accuracy metric p-values in this report; unavailable tests omitted. Dependence between metrics and shared baseline should be considered.",
+  "precision_caveat": "Precision matched means all metric-contributing pairs within tolerance on achieved element-weighted mean bits; this does not establish identical distributions or packed deployment costs.",
+  "cohorts": {
+    "8df69f4f46f39bbb705e030416b30b0730ddf07a8cc4fe9a4ffc03855e9ea238": {
+      "dataset_index_sha256": "6f3874220169e04080d9709ce01901c65965550d0fff704adad435482dc20df7",
+      "input_sha256": {
+        "data_yaml": "20a7067d0cc85235aa8c2291cf2b07efb9fc0e94d5abb7f7bc3d5ad14af5ee77",
+        "teacher": "9b63c871fd2f1d1c383ec8870964076f75ec4c1e66f177d81d321f104c484ff2",
+        "student": "9b63c871fd2f1d1c383ec8870964076f75ec4c1e66f177d81d321f104c484ff2"
+      },
+      "source_sha256": {
+        "__init__.py": "0836aa2e325f176b1d1b1ff524be7b7e2012e0fb5e90c6c070f9c494d364e7d0",
+        "core/__init__.py": "796f03e23fb16ebb3844a5c6650d9846b5bef3e9cccc52d3da91091fa544369a",
+        "core/bit_allocation.py": "cc90b4db6ca8973aed4191831350c6459d732ac39e40a0963939575d47a81034",
+        "core/curriculum.py": "e22f25df978a6df4b7a71a4aee2f05023a7eb7fdf8a15743f2eff71f2910cfeb",
+        "core/morphology.py": "bcc557ccf0554bfb34149ea2a6f95ecd69d396213d6ee2a386f2f7ce4059f4a1",
+        "core/quantization.py": "cfb62eee1233c21a95ce2f4309af44aea631bf30c9808b5fa7204c8f90e1dd6e",
+        "experiments.py": "f4d5f46e2f03c0009515c970926001b53cf30566e4d8a8a87ce44ac5a8df8b67",
+        "inference.py": "28f01bbd892f3799460b4c98e47c35bc9cc40f5d47b2223ef1d196d2fb3e9fd2",
+        "models/__init__.py": "07ad34347fb9b2c820987c0c429b7b7903f32b58155008e6f3218810c0c9385a",
+        "models/mcaq_yolo.py": "ed82e9f3e61b43a8ace1326351f88def5cff58e95dc7c81f34ff38b0aa2da762",
+        "ops/setup.py": "14af7a90776aa0b7c60d07414a1a79153a5e85d32fe4a58ffc5cb9d8aa3c67df",
+        "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/backend_agreement.py": "6d2504d17fbac3bb132db0bcf1d348da0948596edf7cd71a2936c031dc825279",
+        "scripts/cpu_mini.py": "9f3e4617a77592c3f4e4f8f32dc21bfae8afdf1bb2b89b7a01c921b1a892ce79",
+        "scripts/m3_permutation.py": "ea0232862d155910e83f58fdeb9ca4123388a0d7169f9cded34bc1330b558137",
+        "scripts/m4_variation_gain.py": "9abbce70c4bb8877eac236c530ecfc1e43af6982df5b7ca4cbf8d3fc93a9bb85",
+        "tests/test_cpu_mini.py": "1a88bedb272fa24c018fffea75be8d1daa1798aed94f2946bf1a4a30429681fd",
+        "tests/test_evaluation_protocol.py": "57248a926b6c73ce3eada66e7f27dde046ba6163001c91cd86c4a11decc6cb35",
+        "tests/test_level_grids.py": "10b4f93abde437b577752f10723305eaa3afa9a42dda44ddf838e3cb13cd1b4f",
+        "tests/test_paper_alignment.py": "9266069eaf1694773b02b15d25e7e063267d49dd6021e9d22946d24a87e0331e",
+        "tests/test_protocol_metrics.py": "2a4b2415cf9289b63eb4bee65f5a6acee853c9b604b1f1410b09dd0658cf571e",
+        "tests/test_schedule_controls.py": "8da90b9711e2eb59fbe97f7a7576de01185231daec235ab8d2815b8a9175a721",
+        "tests/test_smoke.py": "18d39db25f591b6b62607a4dfb97c78816751bfabd58a508500d434337ab4944",
+        "train.py": "0ea5107e2b32148f6e53ae3a053c0869a704765e8401bb6a47b596569dc49cbf",
+        "utils/__init__.py": "57dfaf23b6c10629f47b4907c99bffe3d9b20f44e28f8fd92f5b3abc62b70e0d",
+        "utils/bit_diagnostics.py": "d454db23323122b4f3f31835a196321d4b33b94a5d774b03ccc77cbe58d40fe4",
+        "utils/dataset.py": "18f7d14595867a64400addeee0a3064080ce27472b7605ea1771f2b3fa4fbcf3",
+        "utils/dataset_index.py": "0c6428c76df1f492d35697534a85763fcbfa7a5ce881ea80be32052968bb6261",
+        "utils/evaluation.py": "64c0677471a7966e0033b7046f0ef5c5c62ad1526db193f0adc18485a525d9b8",
+        "utils/model_utils.py": "22ebe49d3307a87ca15c2c6bdc827dcef35b3e47d8684feef2371288551c640b",
+        "utils/paired_statistics.py": "79a96ea07cff49afe96edee00f1e4f7f1897bce2b9dd764d458bdfcc638d3927",
+        "utils/protocol_evaluation.py": "dbd0a8a889e1a2acbe735960d603fc58b2bfc08751c7696c3fb7c77383cb7c18",
+        "utils/repro.py": "d925ae478091d08925ef6afb3a2b070f55fa1930faa7996530b2d14469811adc",
+        "utils/visualization.py": "86a0f2707da9311e487174ffa560ecfef0303dd7ada74c4c9c6f052cc829282e"
+      },
+      "model": {
+        "architecture": {
+          "backbone": [
+            [
+              -1,
+              1,
+              "Conv",
+              [
+                64,
+                3,
+                2
+              ]
+            ],
+            [
+              -1,
+              1,
+              "Conv",
+              [
+                128,
+                3,
+                2
+              ]
+            ],
+            [
+              -1,
+              3,
+              "C2f",
+              [
+                128,
+                true
+              ]
+            ],
+            [
+              -1,
+              1,
+              "Conv",
+              [
+                256,
+                3,
+                2
+              ]
+            ],
+            [
+              -1,
+              6,
+              "C2f",
+              [
+                256,
+                true
+              ]
+            ],
+            [
+              -1,
+              1,
+              "Conv",
+              [
+                512,
+                3,
+                2
+              ]
+            ],
+            [
+              -1,
+              6,
+              "C2f",
+              [
+                512,
+                true
+              ]
+            ],
+            [
+              -1,
+              1,
+              "Conv",
+              [
+                1024,
+                3,
+                2
+              ]
+            ],
+            [
+              -1,
+              3,
+              "C2f",
+              [
+                1024,
+                true
+              ]
+            ],
+            [
+              -1,
+              1,
+              "SPPF",
+              [
+                1024,
+                5
+              ]
+            ]
+          ],
+          "channels": 3,
+          "head": [
+            [
+              -1,
+              1,
+              "nn.Upsample",
+              [
+                null,
+                2,
+                "nearest"
+              ]
+            ],
+            [
+              [
+                -1,
+                6
+              ],
+              1,
+              "Concat",
+              [
+                1
+              ]
+            ],
+            [
+              -1,
+              3,
+              "C2f",
+              [
+                512
+              ]
+            ],
+            [
+              -1,
+              1,
+              "nn.Upsample",
+              [
+                null,
+                2,
+                "nearest"
+              ]
+            ],
+            [
+              [
+                -1,
+                4
+              ],
+              1,
+              "Concat",
+              [
+                1
+              ]
+            ],
+            [
+              -1,
+              3,
+              "C2f",
+              [
+                256
+              ]
+            ],
+            [
+              -1,
+              1,
+              "Conv",
+              [
+                256,
+                3,
+                2
+              ]
+            ],
+            [
+              [
+                -1,
+                12
+              ],
+              1,
+              "Concat",
+              [
+                1
+              ]
+            ],
+            [
+              -1,
+              3,
+              "C2f",
+              [
+                512
+              ]
+            ],
+            [
+              -1,
+              1,
+              "Conv",
+              [
+                512,
+                3,
+                2
+              ]
+            ],
+            [
+              [
+                -1,
+                9
+              ],
+              1,
+              "Concat",
+              [
+                1
+              ]
+            ],
+            [
+              -1,
+              3,
+              "C2f",
+              [
+                1024
+              ]
+            ],
+            [
+              [
+                15,
+                18,
+                21
+              ],
+              1,
+              "Detect",
+              [
+                "nc"
+              ]
+            ]
+          ],
+          "nc": 1,
+          "scale": "n",
+          "scales": {
+            "l": [
+              1.0,
+              1.0,
+              512
+            ],
+            "m": [
+              0.67,
+              0.75,
+              768
+            ],
+            "n": [
+              0.33,
+              0.25,
+              1024
+            ],
+            "s": [
+              0.33,
+              0.5,
+              1024
+            ],
+            "x": [
+              1.0,
+              1.25,
+              512
+            ]
+          }
+        },
+        "classes": {
+          "0": "0"
+        },
+        "feature_layers": [
+          4,
+          6,
+          9
+        ],
+        "feature_grid_sizes": [
+          8,
+          4,
+          2
+        ],
+        "sample_score_grid_size": 8,
+        "descriptor_backend": "gpu"
+      },
+      "protocol": {
+        "selection_split": "val",
+        "selection_policy": "integer_endpoint",
+        "selection_metric": "mAP50",
+        "evaluation_split": "test",
+        "evaluation_scope": "held_out_test",
+        "backend": "floating_point_qdq",
+        "weights": "floating_point",
+        "protocol": "reference_voc",
+        "protocol_details": {
+          "evaluator": "mcaq_yolo.utils.evaluation.compute_map",
+          "iou_thresholds": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.8999999999999999,
+            0.95
+          ],
+          "interpolation": "VOC all-point precision envelope",
+          "categories_without_ground_truth": "included_as_zero",
+          "area_coordinates": "provided pixel coordinates",
+          "size_ap_available": false,
+          "official_coco_annotations": false
+        }
+      },
+      "runtime": {
+        "python": "3.12.16",
+        "torch": "2.16.0+cpu",
+        "ultralytics": "8.4.264",
+        "cuda": null
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "cohort_sha256": "8df69f4f46f39bbb705e030416b30b0730ddf07a8cc4fe9a4ffc03855e9ea238",
+      "control": "uniform",
+      "paired_seeds": [
+        3,
+        7,
+        11
+      ],
+      "baseline_only_seeds": [],
+      "control_only_seeds": [],
+      "status": "matched",
+      "metrics": {
+        "mAP50": {
+          "n": 3,
+          "mean_delta": 0.0,
+          "sd_delta": 0.0,
+          "ci95": null,
+          "p_value": null,
+          "inference_note": "zero_sample_variance",
+          "pairs": [
+            {
+              "seed": 3,
+              "baseline": 0.0,
+              "control": 0.0,
+              "delta": 0.0,
+              "baseline_element_bits": 5.0,
+              "control_element_bits": 4.0,
+              "bit_delta": 1.0,
+              "baseline_selection_method": "validation_mAP50",
+              "control_selection_method": "validation_mAP50",
+              "baseline_final_policy_trained": true,
+              "control_final_policy_trained": true
+            },
+            {
+              "seed": 7,
+              "baseline": 0.0,
+              "control": 0.0,
+              "delta": 0.0,
+              "baseline_element_bits": 5.0,
+              "control_element_bits": 4.0,
+              "bit_delta": 1.0,
+              "baseline_selection_method": "validation_mAP50",
+              "control_selection_method": "validation_mAP50",
+              "baseline_final_policy_trained": true,
+              "control_final_policy_trained": true
+            },
+            {
+              "seed": 11,
+              "baseline": 0.0,
+              "control": 0.0,
+              "delta": 0.0,
+              "baseline_element_bits": 5.0,
+              "control_element_bits": 4.0,
+              "bit_delta": 1.0,
+              "baseline_selection_method": "validation_mAP50",
+              "control_selection_method": "validation_mAP50",
+              "baseline_final_policy_trained": true,
+              "control_final_policy_trained": true
+            }
+          ],
+          "unavailable_metric_seeds": [],
+          "precision_status": "not_matched",
+          "max_abs_bit_delta": 1.0,
+          "p_bh": null
+        },
+        "mAP50_95": {
+          "n": 3,
+          "mean_delta": 0.0,
+          "sd_delta": 0.0,
+          "ci95": null,
+          "p_value": null,
+          "inference_note": "zero_sample_variance",
+          "pairs": [
+            {
+              "seed": 3,
+              "baseline": 0.0,
+              "control": 0.0,
+              "delta": 0.0,
+              "baseline_element_bits": 5.0,
+              "control_element_bits": 4.0,
+              "bit_delta": 1.0,
+              "baseline_selection_method": "validation_mAP50",
+              "control_selection_method": "validation_mAP50",
+              "baseline_final_policy_trained": true,
+              "control_final_policy_trained": true
+            },
+            {
+              "seed": 7,
+              "baseline": 0.0,
+              "control": 0.0,
+              "delta": 0.0,
+              "baseline_element_bits": 5.0,
+              "control_element_bits": 4.0,
+              "bit_delta": 1.0,
+              "baseline_selection_method": "validation_mAP50",
+              "control_selection_method": "validation_mAP50",
+              "baseline_final_policy_trained": true,
+              "control_final_policy_trained": true
+            },
+            {
+              "seed": 11,
+              "baseline": 0.0,
+              "control": 0.0,
+              "delta": 0.0,
+              "baseline_element_bits": 5.0,
+              "control_element_bits": 4.0,
+              "bit_delta": 1.0,
+              "baseline_selection_method": "validation_mAP50",
+              "control_selection_method": "validation_mAP50",
+              "baseline_final_policy_trained": true,
+              "control_final_policy_trained": true
+            }
+          ],
+          "unavailable_metric_seeds": [],
+          "precision_status": "not_matched",
+          "max_abs_bit_delta": 1.0,
+          "p_bh": null
+        },
+        "AP_small": {
+          "n": 0,
+          "mean_delta": null,
+          "sd_delta": null,
+          "ci95": null,
+          "p_value": null,
+          "inference_note": "insufficient_pairs",
+          "pairs": [],
+          "unavailable_metric_seeds": [
+            3,
+            7,
+            11
+          ],
+          "precision_status": "unknown",
+          "max_abs_bit_delta": null,
+          "p_bh": null
+        },
+        "AP_medium": {
+          "n": 0,
+          "mean_delta": null,
+          "sd_delta": null,
+          "ci95": null,
+          "p_value": null,
+          "inference_note": "insufficient_pairs",
+          "pairs": [],
+          "unavailable_metric_seeds": [
+            3,
+            7,
+            11
+          ],
+          "precision_status": "unknown",
+          "max_abs_bit_delta": null,
+          "p_bh": null
+        },
+        "AP_large": {
+          "n": 0,
+          "mean_delta": null,
+          "sd_delta": null,
+          "ci95": null,
+          "p_value": null,
+          "inference_note": "insufficient_pairs",
+          "pairs": [],
+          "unavailable_metric_seeds": [
+            3,
+            7,
+            11
+          ],
+          "precision_status": "unknown",
+          "max_abs_bit_delta": null,
+          "p_bh": null
+        }
+      }
+    }
+  ],
+  "excluded_runs": [],
+  "unmatched_controls": [],
+  "multiplicity_tests": 0,
+  "artifact_note": "Cohort configs and transient architecture YAML path removed from archived report; cohort digest refers to original unredacted run."
+}
