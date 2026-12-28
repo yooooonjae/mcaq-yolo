@@ -40,9 +40,9 @@ def fetch(url, dest):
         name.unlink(missing_ok=True)
 
 
-def prepare(archive: Path, output: Path, count=64, workers=8):
-    if not 1 <= count <= 5000 or not 1 <= workers <= 16:
-        raise ValueError("count must be 1..5000; workers must be 1..16")
+def prepare(archive: Path, output: Path, count=64, workers=8, offset=0):
+    if not 0 <= offset < 5000 or not 1 <= count <= 5000 - offset or not 1 <= workers <= 16:
+        raise ValueError("require 0 <= offset < 5000, 1 <= count <= 5000-offset, and workers 1..16")
     if not archive.exists():
         fetch(LABEL_URL, archive)
     output = output.resolve()
@@ -54,7 +54,7 @@ def prepare(archive: Path, output: Path, count=64, workers=8):
         source_json = z.read(LABEL_MEMBER)
         source = json.loads(source_json)
         assert len(source["images"]) == 5000
-        images = sorted(source["images"], key=lambda img: img["id"])[:count]
+        images = sorted(source["images"], key=lambda img: img["id"])[offset:offset + count]
         ids = {img["id"] for img in images}
         subset = {**source, "images": images,
                   "annotations": [a for a in source["annotations"] if a["image_id"] in ids]}
@@ -93,7 +93,10 @@ def prepare(archive: Path, output: Path, count=64, workers=8):
     config = {"path": str(output), "train": None, "val": "evaluation.txt", "names": names}
     (output / "data.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
     manifest = {
-        "selection": "lowest image_id values among all 5000 original COCO val2017 images; no label/content screening",
+        "selection": ("lowest image_id values among all 5000 original COCO val2017 images; no label/content screening"
+                      if offset == 0 else
+                      f"image_id ranks {offset + 1}–{offset + count} (ascending, 1-based) among all 5000 original COCO val2017 images; no label/content screening"),
+        **({"selection_offset": offset} if offset else {}),
         "archive_url": LABEL_URL, "archive_sha256": sha256(archive),
         "source_annotation_member": LABEL_MEMBER, "source_annotation_sha256": hashlib.sha256(source_json).hexdigest(),
         "subset_annotation_sha256": sha256(json_path), "image_url_prefix": BASE,
@@ -115,8 +118,9 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--count", type=int, default=64)
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--offset", type=int, default=0, help="skip the first N images sorted by numeric image_id")
     args = p.parse_args()
-    prepare(args.archive, args.output, args.count, args.workers)
+    prepare(args.archive, args.output, args.count, args.workers, args.offset)
 
 
 if __name__ == "__main__":
