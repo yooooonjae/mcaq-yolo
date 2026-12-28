@@ -15,6 +15,7 @@ def merge_runs(runs):
     merged["activation_calibration"]=runs[0].get("activation_calibration","ema")
     threads={}
     model_hash=None
+    prior_hash=None
     for run in runs:
         if (any(run[k]!=merged[k] for k in REQUIRED) or
                 run.get("activation_calibration","ema")!=merged["activation_calibration"]):
@@ -24,6 +25,11 @@ def merge_runs(runs):
             if model_hash is not None and h!=model_hash:
                 raise ValueError("different learned mapper checkpoints")
             model_hash=h
+        if "prior_mapper_sha256" in run:
+            h=run["prior_mapper_sha256"]
+            if prior_hash is not None and h!=prior_hash:
+                raise ValueError("different prior mapper checkpoints")
+            prior_hash=h
         for name,mode in run["modes"].items():
             if name in merged["modes"]:
                 raise ValueError("duplicate comparison arm")
@@ -35,6 +41,8 @@ def merge_runs(runs):
         raise ValueError("different preprocessed evaluation images")
     if model_hash is not None:
         merged["learned_mapper_sha256"]=model_hash
+    if prior_hash is not None:
+        merged["prior_mapper_sha256"]=prior_hash
     merged["threads_by_mode"]=threads
     for name, mode in merged["modes"].items():
         if name.endswith("_shuffled"):

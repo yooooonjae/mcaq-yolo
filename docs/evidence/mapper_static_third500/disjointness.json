@@ -1,0 +1,141 @@
+{
+  "selection": "image_id ranks 1001\u20131500 (ascending, 1-based) among all 5000 original COCO val2017 images; no label/content screening",
+  "selection_offset": 1000,
+  "all_cohort_ranks_match_original_5000_numeric_order": true,
+  "all_cohort_images_and_labels_match_manifests": true,
+  "all_training_calibration_development_images_match_split_manifest": true,
+  "cohort_manifest_sha256": {
+    "val500": "9ea68225600d8eaa2154b43a9005348e68175821c2dbd166eca7bfc16387cb44",
+    "val500_next": "21995d227556749736521be36b6ba48a32071f436eab0bbaac1cf9ef8cf328d0",
+    "val500_third": "06ace6fa30fecabc346aed702252f1048f26fb6d098d8a92ed370c1913a2ec60"
+  },
+  "split_manifest_sha256": "a6197911df80275fe7ddbbc63631f36a4dcd228bed29c39a548963b237345010",
+  "unique_image_id_counts": {
+    "val500": 500,
+    "val500_next": 500,
+    "val500_third": 500,
+    "calibration": 16,
+    "training": 80,
+    "development": 32,
+    "all_coco128": 128
+  },
+  "unique_image_sha256_counts": {
+    "val500": 500,
+    "val500_next": 500,
+    "val500_third": 500,
+    "calibration": 16,
+    "training": 80,
+    "development": 32,
+    "all_coco128": 128
+  },
+  "comparisons": {
+    "val500_vs_val500_next": {
+      "first_count": 500,
+      "second_count": 500,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_vs_val500_third": {
+      "first_count": 500,
+      "second_count": 500,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_vs_calibration": {
+      "first_count": 500,
+      "second_count": 16,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_vs_training": {
+      "first_count": 500,
+      "second_count": 80,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_vs_development": {
+      "first_count": 500,
+      "second_count": 32,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_next_vs_val500_third": {
+      "first_count": 500,
+      "second_count": 500,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_next_vs_calibration": {
+      "first_count": 500,
+      "second_count": 16,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_next_vs_training": {
+      "first_count": 500,
+      "second_count": 80,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_next_vs_development": {
+      "first_count": 500,
+      "second_count": 32,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_third_vs_calibration": {
+      "first_count": 500,
+      "second_count": 16,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_third_vs_training": {
+      "first_count": 500,
+      "second_count": 80,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_third_vs_development": {
+      "first_count": 500,
+      "second_count": 32,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "calibration_vs_training": {
+      "first_count": 16,
+      "second_count": 80,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "calibration_vs_development": {
+      "first_count": 16,
+      "second_count": 32,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "training_vs_development": {
+      "first_count": 80,
+      "second_count": 32,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_vs_all_coco128": {
+      "first_count": 500,
+      "second_count": 128,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_next_vs_all_coco128": {
+      "first_count": 500,
+      "second_count": 128,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "val500_third_vs_all_coco128": {
+      "first_count": 500,
+      "second_count": 128,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    }
+  }
+}
