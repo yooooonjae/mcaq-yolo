@@ -1,0 +1,42 @@
+{
+  "selection": "image_id ranks 501\u20131000 (ascending, 1-based) among all 5000 original COCO val2017 images; no label/content screening",
+  "selection_offset": 500,
+  "new_manifest_sha256": "21995d227556749736521be36b6ba48a32071f436eab0bbaac1cf9ef8cf328d0",
+  "previous_manifest_sha256": "9ea68225600d8eaa2154b43a9005348e68175821c2dbd166eca7bfc16387cb44",
+  "training_log_sha256": "bb2d0a93d2b4babb5a41ce900c18c20248064ac8a2b2ce100586aadd6d942bd7",
+  "coco128_archive_sha256": "61e5e3028863d8ffc3b81d6a514603954889f0edd5e4b44c4ce60b2da99aeb8e",
+  "old_and_new_rank_selection_verified_against_original_5000": true,
+  "train_and_calibration_actual_file_hashes_match_training_log": true,
+  "comparisons": {
+    "new_vs_previous_500": {
+      "first_count": 500,
+      "second_count": 500,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "new_vs_all_coco128": {
+      "first_count": 500,
+      "second_count": 128,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "new_vs_actual_mapper_training": {
+      "first_count": 500,
+      "second_count": 32,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "new_vs_actual_range_calibration": {
+      "first_count": 500,
+      "second_count": 16,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    },
+    "actual_mapper_training_vs_range_calibration": {
+      "first_count": 32,
+      "second_count": 16,
+      "image_id_overlap": [],
+      "image_sha256_overlap": []
+    }
+  }
+}

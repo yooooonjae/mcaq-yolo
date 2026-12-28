@@ -24,6 +24,7 @@ from ..models.mcaq_yolo import MCAQYOLO
 from ..utils.bit_diagnostics import BitDiagnostics
 from ..utils.protocol_evaluation import evaluate_detections
 from .mapper_calibration import logits_by_level, summarize, fit_bias
+from .static_calibration import calibrate_static_envelope, summarize_calibration
 
 
 def checksum(path):
@@ -68,6 +69,8 @@ def main(argv=None):
     p.add_argument("--mapper-calibration", action="store_true", help="add label-free bias calibration and exact-budget shuffle diagnostic")
     p.add_argument("--learned-mapper", type=Path, help="path to a plain trained bit_mapper.state_dict()")
     p.add_argument("--modes", nargs="+", help="run only these named variants; for parallel CPU jobs use separate output directories")
+    p.add_argument("--activation-calibration", choices=("ema","envelope"), default="ema",
+                   help="default repository EMA or opt-in sequential static min/max envelope")
     args = p.parse_args(argv)
     if min(args.threads, args.calibration_count) < 1:
         p.error("threads and calibration-count must be positive")
@@ -93,6 +96,7 @@ def main(argv=None):
     results = dict(checkpoint_sha256=checksum(args.weights), annotation_sha256=checksum(anno),
                    calibration_image_ids=cal_ids, validation_image_ids=ids, settings=kwargs,
                    seed=args.seed, threads=args.threads, source_annotation_count=len(coco.anns),
+                   activation_calibration=args.activation_calibration,
                    versions={k: version(k) for k in ["torch","torchvision","ultralytics","pycocotools","numpy","opencv-python"]},
                    modes={})
     reference = YOLO(str(args.weights)).model.float().eval()
@@ -114,6 +118,7 @@ def main(argv=None):
         torch.manual_seed(args.seed)
         q = None
         fitted = None
+        activation_ranges = None
         logit_records = {}
         if name != "direct_fp32":
             q = MCAQYOLO(str(args.weights), device="cpu", smooth_transitions=False,
@@ -147,7 +152,16 @@ def main(argv=None):
                     for batch in loader(args.calibration_images):
                         used.extend(int(Path(f).stem) for f in batch["im_file"])
                         yield batch
-                assert q.calibrate(checked_calibration(), num_images=args.calibration_count) == len(cal_ids)
+                if args.activation_calibration == "ema":
+                    assert q.calibrate(checked_calibration(), num_images=args.calibration_count) == len(cal_ids)
+                    activation_ranges = summarize_calibration(q)
+                else:
+                    images=[]
+                    for batch in checked_calibration():
+                        images.append(batch["img"].float()/255.)
+                        if len(images) == args.calibration_count:
+                            break
+                    activation_ranges=calibrate_static_envelope(q, images)
                 if used != cal_ids:
                     raise ValueError("observed calibration IDs differ from declared prefix")
         detections, targets, sizes, records = [], [], [], []
@@ -202,7 +216,8 @@ def main(argv=None):
             input_digest_sha256=hash_stream.hexdigest(), observed_calibration_ids=used if bits is not None else [],
             detections=len(records), converted_targets=sum(len(t) for t in targets),
             raw_max_abs_vs_direct=max_diff if name=="repo_fp32_bypass" else None,
-            tile_histogram=dict(hist), bit_diagnostics=diagnostics, mapper_calibration=fitted, elapsed_seconds=time.monotonic()-started,
+            tile_histogram=dict(hist), bit_diagnostics=diagnostics, mapper_calibration=fitted,
+            activation_ranges=activation_ranges, elapsed_seconds=time.monotonic()-started,
             validation_logits=summarize({k:torch.cat(v) for k,v in logit_records.items()}))
         (args.out/"results.json").write_text(json.dumps(results, indent=2)+"\n")
         print(name, original, dict(hist), flush=True)

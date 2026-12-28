@@ -12,10 +12,12 @@ def merge_runs(runs):
         raise ValueError("missing evaluation runs")
     merged={k:runs[0][k] for k in REQUIRED}
     merged["modes"]={}
+    merged["activation_calibration"]=runs[0].get("activation_calibration","ema")
     threads={}
     model_hash=None
     for run in runs:
-        if any(run[k]!=merged[k] for k in REQUIRED):
+        if (any(run[k]!=merged[k] for k in REQUIRED) or
+                run.get("activation_calibration","ema")!=merged["activation_calibration"]):
             raise ValueError("incompatible checkpoint, dataset, settings or version")
         if "learned_mapper_sha256" in run:
             h=run["learned_mapper_sha256"]

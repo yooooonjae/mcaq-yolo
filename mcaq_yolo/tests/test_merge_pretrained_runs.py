@@ -12,3 +12,12 @@ def test_merge_rejects_duplicate_arms_or_preprocessing_mismatch():
         merge_runs([a,a])
     with pytest.raises(ValueError,match="preprocessed"):
         merge_runs([a,dict(base,modes={"b":dict(m,input_digest_sha256="y")},threads=1)])
+
+
+def test_merge_rejects_range_protocol_mismatch():
+    base={k:None for k in REQUIRED}
+    m=dict(input_digest_sha256="x",bit_diagnostics={})
+    a=dict(base,modes={"a":m},threads=2,activation_calibration="ema")
+    b=dict(base,modes={"b":m},threads=2,activation_calibration="envelope")
+    with pytest.raises(ValueError,match="incompatible"):
+        merge_runs([a,b])
