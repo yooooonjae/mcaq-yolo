@@ -8,6 +8,7 @@ from collections import Counter
 from hashlib import sha256
 from importlib.metadata import version
 import json
+import time
 from pathlib import Path
 
 import torch
@@ -65,6 +66,8 @@ def main(argv=None):
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--mapper-calibration", action="store_true", help="add label-free bias calibration and exact-budget shuffle diagnostic")
+    p.add_argument("--learned-mapper", type=Path, help="path to a plain trained bit_mapper.state_dict()")
+    p.add_argument("--modes", nargs="+", help="run only these named variants; for parallel CPU jobs use separate output directories")
     args = p.parse_args(argv)
     if min(args.threads, args.calibration_count) < 1:
         p.error("threads and calibration-count must be positive")
@@ -98,7 +101,16 @@ def main(argv=None):
                 ("uniform8", 8), ("adaptive_untrained", 4)]
     if args.mapper_calibration:
         variants += [("adaptive_bias_calibrated", 4), ("adaptive_bias_shuffled", 4)]
+    if args.learned_mapper:
+        variants += [("adaptive_learned", 4), ("adaptive_learned_shuffled", 4)]
+        results["learned_mapper_sha256"] = checksum(args.learned_mapper)
+    if args.modes:
+        available = dict(variants)
+        if len(args.modes) != len(set(args.modes)) or not set(args.modes) <= available.keys():
+            p.error("unknown or duplicate mode")
+        variants = [(name, available[name]) for name in args.modes]
     for name, bits in variants:
+        started = time.monotonic()
         torch.manual_seed(args.seed)
         q = None
         fitted = None
@@ -106,6 +118,8 @@ def main(argv=None):
         if name != "direct_fp32":
             q = MCAQYOLO(str(args.weights), device="cpu", smooth_transitions=False,
                          target_bits=bits or 4, allocation_policy="adaptive" if name.startswith("adaptive") else "uniform").float().eval()
+            if name.startswith("adaptive_learned"):
+                q.bit_mapper.load_state_dict(torch.load(args.learned_mapper, map_location="cpu", weights_only=True))
             if bits is not None:
                 # Fit only on detached complexity values from the disjoint
                 # calibration prefix, with quantization disabled for this pass.
@@ -150,7 +164,7 @@ def main(argv=None):
             if q is None:
                 raw = reference(x)
             else:
-                if name == "adaptive_bias_shuffled":
+                if name.endswith("_shuffled"):
                     (raw_ref, aux_ref), (raw, aux) = q.paired_shuffle_forward(x)
                     for a,b in zip(aux_ref["bit_map"], aux["bit_map"]):
                         assert torch.equal(a.flatten().sort().values,b.flatten().sort().values)
@@ -188,7 +202,7 @@ def main(argv=None):
             input_digest_sha256=hash_stream.hexdigest(), observed_calibration_ids=used if bits is not None else [],
             detections=len(records), converted_targets=sum(len(t) for t in targets),
             raw_max_abs_vs_direct=max_diff if name=="repo_fp32_bypass" else None,
-            tile_histogram=dict(hist), bit_diagnostics=diagnostics, mapper_calibration=fitted,
+            tile_histogram=dict(hist), bit_diagnostics=diagnostics, mapper_calibration=fitted, elapsed_seconds=time.monotonic()-started,
             validation_logits=summarize({k:torch.cat(v) for k,v in logit_records.items()}))
         (args.out/"results.json").write_text(json.dumps(results, indent=2)+"\n")
         print(name, original, dict(hist), flush=True)
