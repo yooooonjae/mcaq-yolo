@@ -1,0 +1,277 @@
+{
+  "synthetic": {
+    "features": [
+      [
+        [
+          [
+            -0.7699999809265137,
+            -0.1599999964237213,
+            0.12300000339746475,
+            0.38999998569488525
+          ],
+          [
+            0.9100000262260437,
+            0.03500000014901161,
+            0.5099999904632568,
+            1.309999942779541
+          ]
+        ]
+      ]
+    ],
+    "bits": [
+      [
+        [
+          2.3499999046325684,
+          3.799999952316284
+        ],
+        [
+          4.25,
+          7.199999809265137
+        ]
+      ]
+    ],
+    "frozen_min": -1.0,
+    "frozen_max": 1.4,
+    "task_loss": 0.004130466841161251,
+    "analytic_grad": [
+      0.00028571230359375477,
+      0.0005738771869800985,
+      -0.0003271596797276288,
+      -5.509450602403376e-06
+    ],
+    "autograd_grad": [
+      0.00028571218717843294,
+      0.0005738772451877594,
+      -0.00032715965062379837,
+      -5.509406037162989e-06
+    ],
+    "central_fd": [
+      0.00028568319976329803,
+      0.0005736947059631348,
+      -0.00032712702522985637,
+      -5.58793499294552e-06
+    ],
+    "max_analytic_error": 1.1641532182693481e-10,
+    "max_fd_error": 1.825392246246338e-07,
+    "fd_epsilon": 0.001,
+    "integer_knot": {
+      "bit": 4,
+      "autograd_derivative": 0.011354822665452957,
+      "left_fd": 0.004559755325317383,
+      "right_fd": 0.01135468389838934
+    },
+    "cap_task_gradient": 0.0,
+    "cap_budget_gradient": 8.0,
+    "tied_adjacent_gradient": 0.0,
+    "warmup_gradient": 0.0
+  },
+  "synthetic_mapper_curve": {
+    "seed": 42,
+    "unshifted": {
+      "min": 7.935401916503906,
+      "max": 7.999971389770508,
+      "rounded_widths": [
+        8
+      ],
+      "min_dbit_dcomplexity": 0.00028194909100420773,
+      "max_dbit_dcomplexity": 0.3816932439804077,
+      "mean_dbit_dcomplexity": 0.06583881378173828,
+      "monotonic": true
+    },
+    "shifted": {
+      "min": 2.100977897644043,
+      "max": 7.8514790534973145,
+      "rounded_widths": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "min_dbit_dcomplexity": 0.5929924845695496,
+      "max_dbit_dcomplexity": 12.085260391235352,
+      "mean_dbit_dcomplexity": 5.703432083129883,
+      "monotonic": true
+    },
+    "offset": -8.5881427526474,
+    "same_complexity_different_tiles": [
+      4.000001430511475,
+      4.000000476837158
+    ]
+  },
+  "real_training_image": {
+    "checkpoint_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "seed": 42,
+    "calibration_ids": [
+      9,
+      25,
+      30,
+      34,
+      36,
+      42,
+      49,
+      61,
+      64,
+      71,
+      72,
+      73,
+      74,
+      77,
+      78,
+      81
+    ],
+    "probe_id": 9,
+    "probe_tensor_sha256": "c51e16e036651c1e5c558150a72de1c11b25eadffd760204089b8146f9b76c55",
+    "preprocessing": "Ultralytics LetterBox 640 RGB normalized FP32; no labels read",
+    "ranges": "identical frozen original EMA minmax from unshifted ordinary calibration",
+    "bias_offset": -9.396564960479738,
+    "fitted_rounded_policy_mean": 3.9996744791666665,
+    "modes": {
+      "unshifted": {
+        "kd": 0.0002997809206135571,
+        "budget": 15.993786811828613,
+        "policy_mean": 7.999223232269287,
+        "task_param_grad_l2": 5.801942680569447e-06,
+        "budget_param_grad_l2": 0.1342128423691209,
+        "weighted_budget_to_task_ratio": 231323.9715700677,
+        "task_budget_cosine": 0.9999991142487257,
+        "mapper_curve": {
+          "min": 7.814803600311279,
+          "max": 7.999636650085449,
+          "rounded_widths": [
+            8
+          ],
+          "min_dbit_dcomplexity": 0.003007476683706045,
+          "max_dbit_dcomplexity": 0.8092341423034668,
+          "mean_dbit_dcomplexity": 0.18704816699028015,
+          "monotonic": true
+        },
+        "levels": {
+          "4": {
+            "bits_min": 7.998476028442383,
+            "bits_max": 7.999360084533691,
+            "task_tile_gradient": {
+              "l2": 4.0615387762427524e-05,
+              "min": -9.90591161098564e-07,
+              "max": 1.784819869499188e-05,
+              "nonzero": 64
+            },
+            "budget_tile_gradient": {
+              "l2": 0.3332686126232147,
+              "min": 0.04165857657790184,
+              "max": 0.04165857657790184,
+              "nonzero": 64
+            }
+          },
+          "6": {
+            "bits_min": 7.997970104217529,
+            "bits_max": 7.999367713928223,
+            "task_tile_gradient": {
+              "l2": 2.60073735186933e-05,
+              "min": -6.7522760218707845e-06,
+              "max": 1.3939675227447879e-05,
+              "nonzero": 16
+            },
+            "budget_tile_gradient": {
+              "l2": 0.6665372252464294,
+              "min": 0.16663430631160736,
+              "max": 0.16663430631160736,
+              "nonzero": 16
+            }
+          },
+          "9": {
+            "bits_min": 7.999248504638672,
+            "bits_max": 7.9992780685424805,
+            "task_tile_gradient": {
+              "l2": 2.008533601734312e-05,
+              "min": -2.1114835817570565e-06,
+              "max": 1.364931813441217e-05,
+              "nonzero": 4
+            },
+            "budget_tile_gradient": {
+              "l2": 1.3330744504928589,
+              "min": 0.6665372252464294,
+              "max": 0.6665372252464294,
+              "nonzero": 4
+            }
+          }
+        }
+      },
+      "bias_centered": {
+        "kd": 0.04105953127145767,
+        "budget": 0.09148909151554108,
+        "policy_mean": 4.30247163772583,
+        "task_param_grad_l2": 3.170974028311693,
+        "budget_param_grad_l2": 18.4181255484055,
+        "weighted_budget_to_task_ratio": 58.08349543061939,
+        "task_budget_cosine": -0.9999810427289599,
+        "mapper_curve": {
+          "min": 2.015597105026245,
+          "max": 5.468228816986084,
+          "rounded_widths": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "min_dbit_dcomplexity": 0.0701412707567215,
+          "max_dbit_dcomplexity": 12.217622756958008,
+          "mean_dbit_dcomplexity": 3.4786853790283203,
+          "monotonic": true
+        },
+        "levels": {
+          "4": {
+            "bits_min": 3.4775924682617188,
+            "bits_max": 4.625004768371582,
+            "task_tile_gradient": {
+              "l2": 0.017080653631423016,
+              "min": -0.00928136520087719,
+              "max": 0.00133418757468462,
+              "nonzero": 64
+            },
+            "budget_tile_gradient": {
+              "l2": 0.02520596981048584,
+              "min": 0.00315074622631073,
+              "max": 0.00315074622631073,
+              "nonzero": 64
+            }
+          },
+          "6": {
+            "bits_min": 3.222562789916992,
+            "bits_max": 4.542756080627441,
+            "task_tile_gradient": {
+              "l2": 0.01987245447343193,
+              "min": -0.0188285019248724,
+              "max": 0.0003795061493292451,
+              "nonzero": 16
+            },
+            "budget_tile_gradient": {
+              "l2": 0.05041193962097168,
+              "min": 0.01260298490524292,
+              "max": 0.01260298490524292,
+              "nonzero": 16
+            }
+          },
+          "9": {
+            "bits_min": 4.054867267608643,
+            "bits_max": 4.369990348815918,
+            "task_tile_gradient": {
+              "l2": 0.0026455112745558196,
+              "min": -0.002179570961743593,
+              "max": -0.00036267010727897286,
+              "nonzero": 4
+            },
+            "budget_tile_gradient": {
+              "l2": 0.10082387924194336,
+              "min": 0.05041193962097168,
+              "max": 0.05041193962097168,
+              "nonzero": 4
+            }
+          }
+        }
+      }
+    }
+  }
+}

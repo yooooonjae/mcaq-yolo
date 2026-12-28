@@ -69,6 +69,9 @@ def main(argv=None):
     p.add_argument("--mapper-calibration", action="store_true", help="add label-free bias calibration and exact-budget shuffle diagnostic")
     p.add_argument("--learned-mapper", type=Path, help="path to a plain trained bit_mapper.state_dict()")
     p.add_argument("--modes", nargs="+", help="run only these named variants; for parallel CPU jobs use separate output directories")
+    p.add_argument("--prior-mapper",type=Path,help="optional second prior trained mapper for paired evaluation")
+    p.add_argument("--rebudget-trained",action="store_true",help="add calibration-only bias correction to an already trained mapper")
+    p.add_argument("--save-predictions", action="store_true", help="save original-coordinate COCO detections locally for paired image bootstrap")
     p.add_argument("--activation-calibration", choices=("ema","envelope"), default="ema",
                    help="default repository EMA or opt-in sequential static min/max envelope")
     args = p.parse_args(argv)
@@ -108,6 +111,13 @@ def main(argv=None):
     if args.learned_mapper:
         variants += [("adaptive_learned", 4), ("adaptive_learned_shuffled", 4)]
         results["learned_mapper_sha256"] = checksum(args.learned_mapper)
+    if args.rebudget_trained:
+        if not args.learned_mapper:
+            p.error("--rebudget-trained requires --learned-mapper")
+        variants += [("adaptive_learned_rebudgeted",4),("adaptive_learned_rebudgeted_shuffled",4)]
+    if args.prior_mapper:
+        variants += [("adaptive_prior",4),("adaptive_prior_shuffled",4)]
+        results["prior_mapper_sha256"]=checksum(args.prior_mapper)
     if args.modes:
         available = dict(variants)
         if len(args.modes) != len(set(args.modes)) or not set(args.modes) <= available.keys():
@@ -123,12 +133,13 @@ def main(argv=None):
         if name != "direct_fp32":
             q = MCAQYOLO(str(args.weights), device="cpu", smooth_transitions=False,
                          target_bits=bits or 4, allocation_policy="adaptive" if name.startswith("adaptive") else "uniform").float().eval()
-            if name.startswith("adaptive_learned"):
-                q.bit_mapper.load_state_dict(torch.load(args.learned_mapper, map_location="cpu", weights_only=True))
+            if name.startswith(("adaptive_learned","adaptive_prior")):
+                path=args.learned_mapper if name.startswith("adaptive_learned") else args.prior_mapper
+                q.bit_mapper.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
             if bits is not None:
                 # Fit only on detached complexity values from the disjoint
                 # calibration prefix, with quantization disabled for this pass.
-                if name.startswith("adaptive_bias"):
+                if name.startswith("adaptive_bias") or "_rebudgeted" in name:
                     fit_used, samples = [], {}
                     for i, batch in enumerate(loader(args.calibration_images)):
                         if i >= args.calibration_count:
@@ -206,6 +217,11 @@ def main(argv=None):
                 records.append(dict(image_id=iid, category_id=cat_ids[int(cls)], score=conf,
                                     bbox=[x1,y1,x2-x1,y2-y1]))
         assert seen == ids
+        prediction_hash=None
+        if args.save_predictions:
+            prediction_path=args.out/f"{name}_predictions.json"
+            prediction_path.write_text(json.dumps(records,separators=(",",":"))+"\n")
+            prediction_hash=checksum(prediction_path)
         original = official_scores(coco, records, ids)
         converted = evaluate_detections(detections, targets, sizes, protocol="coco_bbox")
         diagnostics = diag.result(target=bits)
@@ -217,7 +233,7 @@ def main(argv=None):
             detections=len(records), converted_targets=sum(len(t) for t in targets),
             raw_max_abs_vs_direct=max_diff if name=="repo_fp32_bypass" else None,
             tile_histogram=dict(hist), bit_diagnostics=diagnostics, mapper_calibration=fitted,
-            activation_ranges=activation_ranges, elapsed_seconds=time.monotonic()-started,
+            activation_ranges=activation_ranges, prediction_sha256=prediction_hash, elapsed_seconds=time.monotonic()-started,
             validation_logits=summarize({k:torch.cat(v) for k,v in logit_records.items()}))
         (args.out/"results.json").write_text(json.dumps(results, indent=2)+"\n")
         print(name, original, dict(hist), flush=True)
