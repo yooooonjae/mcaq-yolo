@@ -1,0 +1,165 @@
+"""Evaluate identical pretrained YOLOv8n weights on a real COCO validation subset.
+
+Runs CPU inference and range calibration only. No optimizer or weight updates.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256
+from importlib.metadata import version
+import json
+from pathlib import Path
+
+import torch
+import yaml
+from pycocotools.coco import COCO
+from pycocotools.cocoeval import COCOeval
+from ultralytics import YOLO
+from ultralytics.data.converter import coco80_to_coco91_class
+from ultralytics.models.yolo.detect.val import DetectionValidator
+from ultralytics.utils.ops import scale_boxes, xywh2xyxy
+
+from ..models.mcaq_yolo import MCAQYOLO
+from ..utils.bit_diagnostics import BitDiagnostics
+from ..utils.protocol_evaluation import evaluate_detections
+
+
+def checksum(path):
+    return sha256(Path(path).read_bytes()).hexdigest()
+
+
+def ground_truth(batch):
+    size = batch["ori_shape"][0]
+    shape = batch["img"].shape[-2:]
+    boxes = xywh2xyxy(batch["bboxes"].clone()) * torch.tensor([shape[1], shape[0]] * 2)
+    scale_boxes(shape, boxes, size, ratio_pad=batch["ratio_pad"][0])
+    return torch.cat((batch["cls"], boxes), 1)
+
+
+def official_scores(coco, records, ids):
+    # loadRes indexes row zero and cannot handle an empty result.
+    if records:
+        pred = coco.loadRes(records)
+    else:
+        pred = COCO()
+        pred.dataset = dict(images=list(coco.imgs.values()), categories=list(coco.cats.values()), annotations=[])
+        pred.createIndex()
+    ev = COCOeval(coco, pred, "bbox")
+    ev.params.imgIds = sorted(ids)
+    ev.evaluate()
+    ev.accumulate()
+    ev.summarize()
+    return {key: (None if val < 0 else float(val))
+            for key, val in zip(("AP", "AP50", "AP75", "AP_small", "AP_medium", "AP_large"), ev.stats)}
+
+
+@torch.inference_mode()
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--weights", required=True, type=Path)
+    p.add_argument("--val", required=True, type=Path, help="root containing data.yaml, images/val2017 and instances_val2017.json")
+    p.add_argument("--calibration-images", required=True, type=Path)
+    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--calibration-count", type=int, default=16)
+    p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--seed", type=int, default=42)
+    args = p.parse_args(argv)
+    if min(args.threads, args.calibration_count) < 1:
+        p.error("threads and calibration-count must be positive")
+    args.out.mkdir(parents=True, exist_ok=True)
+    torch.set_num_threads(args.threads)
+    kwargs = dict(task="detect", mode="val", imgsz=640, rect=False, workers=0, batch=1,
+                  half=False, conf=.001, iou=.7, max_det=300, device="cpu", plots=False)
+    v = DetectionValidator(args=kwargs, save_dir=args.out)
+    v.stride, v.training, v.nc, v.end2end = 32, False, 80, False
+    v.data = yaml.safe_load((args.val / "data.yaml").read_text())
+    def loader(path):
+        return v.get_dataloader(str(path.resolve()), 1)
+    cal = loader(args.calibration_images)
+    val = loader(args.val / "images/val2017")
+    ids = [int(Path(path).stem) for path in val.dataset.im_files]
+    cal_ids = [int(Path(path).stem) for path in cal.dataset.im_files[:args.calibration_count]]
+    anno = args.val / "instances_val2017.json"
+    coco = COCO(str(anno))
+    if (len(set(ids)) != len(ids) or set(ids) != set(coco.imgs)
+            or len(cal_ids) != args.calibration_count or set(cal_ids) & set(ids)):
+        raise ValueError("invalid calibration or validation IDs")
+    cat_ids = coco80_to_coco91_class()
+    results = dict(checkpoint_sha256=checksum(args.weights), annotation_sha256=checksum(anno),
+                   calibration_image_ids=cal_ids, validation_image_ids=ids, settings=kwargs,
+                   seed=args.seed, threads=args.threads, source_annotation_count=len(coco.anns),
+                   versions={k: version(k) for k in ["torch","torchvision","ultralytics","pycocotools","numpy","opencv-python"]},
+                   modes={})
+    reference = YOLO(str(args.weights)).model.float().eval()
+    # All four wrappers start from exactly the same disk checkpoint and RNG state.
+    variants = [("direct_fp32", None), ("repo_fp32_bypass", None), ("uniform4", 4),
+                ("uniform8", 8), ("adaptive_untrained", 4)]
+    for name, bits in variants:
+        torch.manual_seed(args.seed)
+        q = None
+        if name != "direct_fp32":
+            q = MCAQYOLO(str(args.weights), device="cpu", smooth_transitions=False,
+                         target_bits=bits or 4, allocation_policy="adaptive" if name.startswith("adaptive") else "uniform").float().eval()
+            if bits is not None:
+                # InfiniteDataLoader retains its iterator after early termination.
+                # A fresh loader per arm guarantees the identical prefix. Verify
+                # actual IDs rather than just reading the expected dataset order.
+                used = []
+                def checked_calibration():
+                    for batch in loader(args.calibration_images):
+                        used.extend(int(Path(f).stem) for f in batch["im_file"])
+                        yield batch
+                assert q.calibrate(checked_calibration(), num_images=args.calibration_count) == len(cal_ids)
+                if used != cal_ids:
+                    raise ValueError("observed calibration IDs differ from declared prefix")
+        detections, targets, sizes, records = [], [], [], []
+        diag = BitDiagnostics()
+        max_diff = 0.
+        seen = []
+        hash_stream = sha256()
+        for batch in val:
+            iid = int(Path(batch["im_file"][0]).stem)
+            seen.append(iid)
+            x = batch["img"].float() / 255.
+            hash_stream.update(sha256(x.numpy().tobytes()).digest())
+            assert tuple(x.shape) == (1,3,640,640)
+            if q is None:
+                raw = reference(x)
+            else:
+                raw, aux = q(x, quantize=bits is not None)
+                if bits is not None:
+                    diag.update(aux)
+                else:
+                    max_diff = max(max_diff, float((raw[0] - reference(x)[0]).abs().max()))
+            d = v.postprocess(raw)[0]
+            boxes = d["bboxes"].clone()
+            size = batch["ori_shape"][0]
+            scale_boxes(x.shape[-2:], boxes, size, ratio_pad=batch["ratio_pad"][0])
+            mask = (boxes[:,2:] > boxes[:,:2]).all(dim=1)
+            det = torch.cat((boxes, d["conf"][:,None], d["cls"][:,None]),1)[mask]
+            detections.append(det)
+            targets.append(ground_truth(batch))
+            sizes.append(size)
+            for x1,y1,x2,y2,conf,cls in det.tolist():
+                records.append(dict(image_id=iid, category_id=cat_ids[int(cls)], score=conf,
+                                    bbox=[x1,y1,x2-x1,y2-y1]))
+        assert seen == ids
+        original = official_scores(coco, records, ids)
+        converted = evaluate_detections(detections, targets, sizes, protocol="coco_bbox")
+        diagnostics = diag.result(target=bits)
+        hist = Counter()
+        for level in diagnostics.get("levels", {}).values():
+            hist.update(level["histogram"])
+        results["modes"][name] = dict(official=original, converted_yolo={k:converted[k] for k in ("mAP50","mAP50_95")},
+            input_digest_sha256=hash_stream.hexdigest(), observed_calibration_ids=used if bits is not None else [],
+            detections=len(records), converted_targets=sum(len(t) for t in targets),
+            raw_max_abs_vs_direct=max_diff if name=="repo_fp32_bypass" else None,
+            tile_histogram=dict(hist), bit_diagnostics=diagnostics)
+        (args.out/"results.json").write_text(json.dumps(results, indent=2)+"\n")
+        print(name, original, dict(hist), flush=True)
+    if len({m["input_digest_sha256"] for m in results["modes"].values()}) != 1:
+        raise ValueError("preprocessed inputs differ between arms")
+    return results
+
+
+if __name__ == "__main__":
+    main()
