@@ -1,0 +1,2156 @@
+{
+  "checkpoint_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "annotation_sha256": "e343ee2de5a6d9f0fe73c5c16182b60de816e21032890f351ac4cc93d8a4b3e1",
+  "calibration_image_ids": [
+    9,
+    25,
+    30,
+    34,
+    36,
+    42,
+    49,
+    61,
+    64,
+    71,
+    72,
+    73,
+    74,
+    77,
+    78,
+    81
+  ],
+  "validation_image_ids": [
+    139,
+    285,
+    632,
+    724,
+    776,
+    785,
+    802,
+    872,
+    885,
+    1000,
+    1268,
+    1296,
+    1353,
+    1425,
+    1490,
+    1503,
+    1532,
+    1584,
+    1675,
+    1761,
+    1818,
+    1993,
+    2006,
+    2149,
+    2153,
+    2157,
+    2261,
+    2299,
+    2431,
+    2473,
+    2532,
+    2587,
+    2592,
+    2685,
+    2923,
+    3156,
+    3255,
+    3501,
+    3553,
+    3661,
+    3845,
+    3934,
+    4134,
+    4395,
+    4495,
+    4765,
+    4795,
+    5001,
+    5037,
+    5060,
+    5193,
+    5477,
+    5503,
+    5529,
+    5586,
+    5600,
+    5992,
+    6012,
+    6040,
+    6213,
+    6460,
+    6471,
+    6614,
+    6723,
+    6763,
+    6771,
+    6818,
+    6894,
+    6954,
+    7088,
+    7108,
+    7278,
+    7281,
+    7386,
+    7511,
+    7574,
+    7784,
+    7795,
+    7816,
+    7818,
+    7888,
+    7977,
+    7991,
+    8021,
+    8211,
+    8277,
+    8532,
+    8629,
+    8690,
+    8762,
+    8844,
+    8899,
+    9378,
+    9400,
+    9448,
+    9483,
+    9590,
+    9769,
+    9772,
+    9891,
+    9914,
+    10092,
+    10363,
+    10583,
+    10707,
+    10764,
+    10977,
+    10995,
+    11051,
+    11122,
+    11149,
+    11197,
+    11511,
+    11615,
+    11699,
+    11760,
+    11813,
+    12062,
+    12120,
+    12280,
+    12576,
+    12639,
+    12667,
+    12670,
+    12748,
+    13004,
+    13177,
+    13201,
+    13291,
+    13348,
+    13546,
+    13597,
+    13659,
+    13729,
+    13774,
+    13923,
+    14007,
+    14038,
+    14226,
+    14380,
+    14439,
+    14473,
+    14831,
+    14888,
+    15079,
+    15254,
+    15272,
+    15278,
+    15335,
+    15338,
+    15440,
+    15497,
+    15517,
+    15597,
+    15660,
+    15746,
+    15751,
+    15956,
+    16010,
+    16228,
+    16249,
+    16439,
+    16451,
+    16502,
+    16598,
+    16958,
+    17029,
+    17031,
+    17115,
+    17178,
+    17182,
+    17207,
+    17379,
+    17436,
+    17627,
+    17714,
+    17899,
+    17905,
+    17959,
+    18150,
+    18193,
+    18380,
+    18491,
+    18519,
+    18575,
+    18737,
+    18770,
+    18833,
+    18837,
+    19042,
+    19109,
+    19221,
+    19402,
+    19432,
+    19742,
+    19786,
+    19924,
+    20059,
+    20107,
+    20247,
+    20333,
+    20553,
+    20571,
+    20992,
+    21167,
+    21465,
+    21503,
+    21604,
+    21839,
+    21879,
+    21903,
+    22192,
+    22371,
+    22396,
+    22479,
+    22589,
+    22623,
+    22705,
+    22755,
+    22892,
+    22935,
+    22969,
+    23023,
+    23034,
+    23126,
+    23230,
+    23272,
+    23359,
+    23666,
+    23751,
+    23781,
+    23899,
+    23937,
+    24021,
+    24027,
+    24144,
+    24243,
+    24567,
+    24610,
+    24919,
+    25057,
+    25096,
+    25139,
+    25181,
+    25228,
+    25386,
+    25393,
+    25394,
+    25424,
+    25560,
+    25593,
+    25603,
+    25986,
+    26204,
+    26465,
+    26564,
+    26690,
+    26926,
+    26941,
+    27186,
+    27620,
+    27696,
+    27768,
+    27932,
+    27972,
+    27982,
+    28285,
+    28449,
+    28452,
+    28809,
+    28993,
+    29187,
+    29393,
+    29397,
+    29596,
+    29640,
+    29675,
+    29984,
+    30213,
+    30494,
+    30504,
+    30675,
+    30785,
+    30828,
+    31050,
+    31093,
+    31118,
+    31217,
+    31248,
+    31269,
+    31296,
+    31322,
+    31620,
+    31735,
+    31749,
+    31817,
+    32038,
+    32081,
+    32285,
+    32334,
+    32570,
+    32610,
+    32735,
+    32811,
+    32817,
+    32861,
+    32887,
+    32901,
+    32941,
+    33005,
+    33104,
+    33109,
+    33114,
+    33221,
+    33368,
+    33638,
+    33707,
+    33759,
+    33854,
+    34071,
+    34139,
+    34205,
+    34257,
+    34417,
+    34452,
+    34760,
+    34873,
+    35062,
+    35197,
+    35279,
+    35326,
+    35682,
+    35770,
+    35963,
+    36494,
+    36539,
+    36660,
+    36678,
+    36844,
+    36861,
+    36936,
+    37670,
+    37689,
+    37740,
+    37751,
+    37777,
+    37988,
+    38048,
+    38070,
+    38118,
+    38210,
+    38576,
+    38678,
+    38825,
+    38829,
+    39405,
+    39477,
+    39480,
+    39484,
+    39551,
+    39670,
+    39769,
+    39785,
+    39914,
+    39951,
+    39956,
+    40036,
+    40083,
+    40471,
+    40757,
+    41488,
+    41633,
+    41635,
+    41872,
+    41888,
+    41990,
+    42070,
+    42102,
+    42178,
+    42276,
+    42296,
+    42528,
+    42563,
+    42628,
+    42888,
+    42889,
+    43314,
+    43435,
+    43581,
+    43737,
+    43816,
+    44068,
+    44195,
+    44260,
+    44279,
+    44590,
+    44652,
+    44699,
+    44877,
+    45070,
+    45090,
+    45229,
+    45472,
+    45550,
+    45596,
+    45728,
+    46031,
+    46048,
+    46252,
+    46378,
+    46463,
+    46497,
+    46804,
+    46872,
+    47010,
+    47112,
+    47121,
+    47571,
+    47585,
+    47740,
+    47769,
+    47801,
+    47819,
+    47828,
+    48153,
+    48396,
+    48504,
+    48555,
+    48564,
+    48924,
+    49060,
+    49091,
+    49259,
+    49269,
+    49759,
+    49761,
+    49810,
+    50006,
+    50145,
+    50149,
+    50165,
+    50326,
+    50331,
+    50380,
+    50638,
+    50679,
+    50811,
+    50828,
+    50844,
+    50896,
+    50943,
+    51008,
+    51309,
+    51314,
+    51326,
+    51598,
+    51610,
+    51712,
+    51738,
+    51938,
+    51961,
+    51976,
+    52007,
+    52017,
+    52412,
+    52413,
+    52462,
+    52507,
+    52565,
+    52591,
+    52891,
+    52996,
+    53505,
+    53529,
+    53624,
+    53626,
+    53909,
+    53994,
+    54123,
+    54164,
+    54592,
+    54593,
+    54605,
+    54628,
+    54654,
+    54931,
+    54967,
+    55002,
+    55022,
+    55072,
+    55150,
+    55167,
+    55299,
+    55528,
+    55950,
+    56127,
+    56288,
+    56344,
+    56350,
+    56545
+  ],
+  "settings": {
+    "task": "detect",
+    "mode": "val",
+    "imgsz": 640,
+    "rect": false,
+    "workers": 0,
+    "batch": 1,
+    "half": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "device": "cpu",
+    "plots": false
+  },
+  "seed": 42,
+  "source_annotation_count": 3541,
+  "versions": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "ultralytics": "8.4.63",
+    "pycocotools": "2.0.11",
+    "numpy": "2.5.5",
+    "opencv-python": "5.1.0.95"
+  },
+  "modes": {
+    "direct_fp32": {
+      "official": {
+        "AP": 0.4047897444334007,
+        "AP50": 0.5609306241559621,
+        "AP75": 0.44366253774966397,
+        "AP_small": 0.23319839335601383,
+        "AP_medium": 0.44266295537080014,
+        "AP_large": 0.5529704949910085
+      },
+      "converted_yolo": {
+        "mAP50": 0.5578847962095878,
+        "mAP50_95": 0.4031291115881155
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [],
+      "detections": 87536,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": null,
+      "tile_histogram": {},
+      "bit_diagnostics": {},
+      "mapper_calibration": null,
+      "elapsed_seconds": 124.75877612599999,
+      "validation_logits": {}
+    },
+    "repo_fp32_bypass": {
+      "official": {
+        "AP": 0.4047897444334007,
+        "AP50": 0.5609306241559621,
+        "AP75": 0.44366253774966397,
+        "AP_small": 0.23319839335601383,
+        "AP_medium": 0.44266295537080014,
+        "AP_large": 0.5529704949910085
+      },
+      "converted_yolo": {
+        "mAP50": 0.5578847962095878,
+        "mAP50_95": 0.4031291115881155
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [],
+      "detections": 87536,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": 0.0,
+      "tile_histogram": {},
+      "bit_diagnostics": {},
+      "mapper_calibration": null,
+      "elapsed_seconds": 187.105555977,
+      "validation_logits": {}
+    },
+    "uniform4": {
+      "official": {
+        "AP": 0.33055572605726014,
+        "AP50": 0.45386514091244096,
+        "AP75": 0.3595806060569326,
+        "AP_small": 0.1810280654144514,
+        "AP_medium": 0.3691544028503775,
+        "AP_large": 0.4850929946995142
+      },
+      "converted_yolo": {
+        "mAP50": 0.45219131157831777,
+        "mAP50_95": 0.32983153681957117
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [
+        9,
+        25,
+        30,
+        34,
+        36,
+        42,
+        49,
+        61,
+        64,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        81
+      ],
+      "detections": 85029,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": null,
+      "tile_histogram": {
+        "2": 0,
+        "3": 0,
+        "4": 42000,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "bit_diagnostics": {
+        "policy_mean_bits": 4.0,
+        "element_mean_bits": 4.0,
+        "target_bits": 4,
+        "target_gap": 0.0,
+        "levels": {
+          "4": {
+            "min_bits": 4.0,
+            "mean_bits": 4.0,
+            "max_bits": 4.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 4.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 32000,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 32000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5055609875284135,
+                "std": 0.019484206350281807,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.88925
+              },
+              "texture": {
+                "mean": 0.843720082290005,
+                "std": 0.1283205645987679,
+                "zero_fraction": 3.125e-05
+              },
+              "gradient": {
+                "mean": 0.1496491613528177,
+                "std": 0.10636441159002796,
+                "zero_fraction": 3.125e-05
+              },
+              "edge": {
+                "mean": 0.16228093774581795,
+                "std": 0.0928431835163402,
+                "zero_fraction": 0.1506875
+              },
+              "contour": {
+                "mean": 0.49714501092769203,
+                "std": 0.30112725673511515,
+                "zero_fraction": 0.19096875
+              }
+            },
+            "qdq_tensor_bytes_per_image": 1638400.0,
+            "bit_map_tensor_bytes_per_image": 256.0,
+            "ideal_bit_payload_bytes_per_image": 204800.0,
+            "complexity": {
+              "mean": 0.8804040444605052,
+              "std": 0.037535120908386725,
+              "zero_fraction": 0.0
+            }
+          },
+          "6": {
+            "min_bits": 4.0,
+            "mean_bits": 4.0,
+            "max_bits": 4.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 4.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 8000,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 8000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5051441930830479,
+                "std": 0.018654542206704722,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.891625
+              },
+              "texture": {
+                "mean": 0.9051767533607781,
+                "std": 0.04036557984917474,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.2847517541989073,
+                "std": 0.10720244981850768,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.20273500003525988,
+                "std": 0.07100190006936978,
+                "zero_fraction": 0.013875
+              },
+              "contour": {
+                "mean": 0.5158356207236647,
+                "std": 0.26837022881645567,
+                "zero_fraction": 0.111625
+              }
+            },
+            "qdq_tensor_bytes_per_image": 819200.0,
+            "bit_map_tensor_bytes_per_image": 64.0,
+            "ideal_bit_payload_bytes_per_image": 102400.0,
+            "complexity": {
+              "mean": 0.8788664068281651,
+              "std": 0.03856064490022342,
+              "zero_fraction": 0.0
+            }
+          },
+          "9": {
+            "min_bits": 4.0,
+            "mean_bits": 4.0,
+            "max_bits": 4.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 4.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 2000,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 2000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5089551891088486,
+                "std": 0.022931191163280792,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.82
+              },
+              "texture": {
+                "mean": 0.9356995315551758,
+                "std": 0.022771624981982992,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.3250788063202053,
+                "std": 0.09927350140747111,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.1961699998183176,
+                "std": 0.04809294184808065,
+                "zero_fraction": 0.001
+              },
+              "contour": {
+                "mean": 0.5254236147403717,
+                "std": 0.24550130528473468,
+                "zero_fraction": 0.086
+              }
+            },
+            "qdq_tensor_bytes_per_image": 409600.0,
+            "bit_map_tensor_bytes_per_image": 16.0,
+            "ideal_bit_payload_bytes_per_image": 51200.0,
+            "complexity": {
+              "mean": 0.8772238234579564,
+              "std": 0.04313355721035193,
+              "zero_fraction": 0.0
+            }
+          }
+        }
+      },
+      "mapper_calibration": null,
+      "elapsed_seconds": 147.72576671299998,
+      "validation_logits": {}
+    },
+    "uniform8": {
+      "official": {
+        "AP": 0.33641869560068904,
+        "AP50": 0.4605468196352235,
+        "AP75": 0.36486317461534906,
+        "AP_small": 0.18023717405842143,
+        "AP_medium": 0.3718609417726449,
+        "AP_large": 0.48737063313769025
+      },
+      "converted_yolo": {
+        "mAP50": 0.45901327920414897,
+        "mAP50_95": 0.33569711159663174
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [
+        9,
+        25,
+        30,
+        34,
+        36,
+        42,
+        49,
+        61,
+        64,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        81
+      ],
+      "detections": 85537,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": null,
+      "tile_histogram": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 42000
+      },
+      "bit_diagnostics": {
+        "policy_mean_bits": 8.0,
+        "element_mean_bits": 8.0,
+        "target_bits": 8,
+        "target_gap": 0.0,
+        "levels": {
+          "4": {
+            "min_bits": 8.0,
+            "mean_bits": 8.0,
+            "max_bits": 8.0,
+            "saturated_max_fraction": 1.0,
+            "element_mean_bits": 8.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 32000
+            },
+            "tiles": 32000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5055609875284135,
+                "std": 0.019484206350281807,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.88925
+              },
+              "texture": {
+                "mean": 0.843720082290005,
+                "std": 0.1283205645987679,
+                "zero_fraction": 3.125e-05
+              },
+              "gradient": {
+                "mean": 0.1496491613528177,
+                "std": 0.10636441159002796,
+                "zero_fraction": 3.125e-05
+              },
+              "edge": {
+                "mean": 0.16228093774581795,
+                "std": 0.0928431835163402,
+                "zero_fraction": 0.1506875
+              },
+              "contour": {
+                "mean": 0.49714501092769203,
+                "std": 0.30112725673511515,
+                "zero_fraction": 0.19096875
+              }
+            },
+            "qdq_tensor_bytes_per_image": 1638400.0,
+            "bit_map_tensor_bytes_per_image": 256.0,
+            "ideal_bit_payload_bytes_per_image": 409600.0,
+            "complexity": {
+              "mean": 0.8804040444605052,
+              "std": 0.037535120908386725,
+              "zero_fraction": 0.0
+            }
+          },
+          "6": {
+            "min_bits": 8.0,
+            "mean_bits": 8.0,
+            "max_bits": 8.0,
+            "saturated_max_fraction": 1.0,
+            "element_mean_bits": 8.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 8000
+            },
+            "tiles": 8000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5054281376376748,
+                "std": 0.019212945047775362,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.888375
+              },
+              "texture": {
+                "mean": 0.9059008245095611,
+                "std": 0.03932711392822521,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.2872380612798006,
+                "std": 0.10798814846877394,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.2103312501590699,
+                "std": 0.07143040552348119,
+                "zero_fraction": 0.013125
+              },
+              "contour": {
+                "mean": 0.5277399474605918,
+                "std": 0.2601239028667756,
+                "zero_fraction": 0.104125
+              }
+            },
+            "qdq_tensor_bytes_per_image": 819200.0,
+            "bit_map_tensor_bytes_per_image": 64.0,
+            "ideal_bit_payload_bytes_per_image": 204800.0,
+            "complexity": {
+              "mean": 0.8842437783703208,
+              "std": 0.03734943268242396,
+              "zero_fraction": 0.0
+            }
+          },
+          "9": {
+            "min_bits": 8.0,
+            "mean_bits": 8.0,
+            "max_bits": 8.0,
+            "saturated_max_fraction": 1.0,
+            "element_mean_bits": 8.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 2000
+            },
+            "tiles": 2000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5068488518297672,
+                "std": 0.01992625414303039,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.86
+              },
+              "texture": {
+                "mean": 0.9368259560763836,
+                "std": 0.022339743589456142,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.31392281512916087,
+                "std": 0.09778928670426613,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.19227499994076788,
+                "std": 0.04967267202693788,
+                "zero_fraction": 0.001
+              },
+              "contour": {
+                "mean": 0.5221033633649349,
+                "std": 0.24972679757000024,
+                "zero_fraction": 0.0985
+              }
+            },
+            "qdq_tensor_bytes_per_image": 409600.0,
+            "bit_map_tensor_bytes_per_image": 16.0,
+            "ideal_bit_payload_bytes_per_image": 102400.0,
+            "complexity": {
+              "mean": 0.8749529931545258,
+              "std": 0.04478087258056517,
+              "zero_fraction": 0.0
+            }
+          }
+        }
+      },
+      "mapper_calibration": null,
+      "elapsed_seconds": 128.788472167,
+      "validation_logits": {}
+    },
+    "adaptive_untrained": {
+      "official": {
+        "AP": 0.33641869560068904,
+        "AP50": 0.4605468196352235,
+        "AP75": 0.36486317461534906,
+        "AP_small": 0.18023717405842143,
+        "AP_medium": 0.3718609417726449,
+        "AP_large": 0.48737063313769025
+      },
+      "converted_yolo": {
+        "mAP50": 0.45901327920414897,
+        "mAP50_95": 0.33569711159663174
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [
+        9,
+        25,
+        30,
+        34,
+        36,
+        42,
+        49,
+        61,
+        64,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        81
+      ],
+      "detections": 85537,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": null,
+      "tile_histogram": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 42000
+      },
+      "bit_diagnostics": {
+        "policy_mean_bits": 8.0,
+        "element_mean_bits": 8.0,
+        "target_bits": 4,
+        "target_gap": 4.0,
+        "levels": {
+          "4": {
+            "min_bits": 8.0,
+            "mean_bits": 8.0,
+            "max_bits": 8.0,
+            "saturated_max_fraction": 1.0,
+            "element_mean_bits": 8.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 32000
+            },
+            "tiles": 32000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5055609875284135,
+                "std": 0.019484206350281807,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.88925
+              },
+              "texture": {
+                "mean": 0.843720082290005,
+                "std": 0.1283205645987679,
+                "zero_fraction": 3.125e-05
+              },
+              "gradient": {
+                "mean": 0.1496491613528177,
+                "std": 0.10636441159002796,
+                "zero_fraction": 3.125e-05
+              },
+              "edge": {
+                "mean": 0.16228093774581795,
+                "std": 0.0928431835163402,
+                "zero_fraction": 0.1506875
+              },
+              "contour": {
+                "mean": 0.49714501092769203,
+                "std": 0.30112725673511515,
+                "zero_fraction": 0.19096875
+              }
+            },
+            "qdq_tensor_bytes_per_image": 1638400.0,
+            "bit_map_tensor_bytes_per_image": 256.0,
+            "ideal_bit_payload_bytes_per_image": 409600.0,
+            "complexity": {
+              "mean": 0.8804040444605052,
+              "std": 0.037535120908386725,
+              "zero_fraction": 0.0
+            }
+          },
+          "6": {
+            "min_bits": 8.0,
+            "mean_bits": 8.0,
+            "max_bits": 8.0,
+            "saturated_max_fraction": 1.0,
+            "element_mean_bits": 8.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 8000
+            },
+            "tiles": 8000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5054281376376748,
+                "std": 0.019212945047775362,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.888375
+              },
+              "texture": {
+                "mean": 0.9059008245095611,
+                "std": 0.03932711392822521,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.2872380612798006,
+                "std": 0.10798814846877394,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.2103312501590699,
+                "std": 0.07143040552348119,
+                "zero_fraction": 0.013125
+              },
+              "contour": {
+                "mean": 0.5277399474605918,
+                "std": 0.2601239028667756,
+                "zero_fraction": 0.104125
+              }
+            },
+            "qdq_tensor_bytes_per_image": 819200.0,
+            "bit_map_tensor_bytes_per_image": 64.0,
+            "ideal_bit_payload_bytes_per_image": 204800.0,
+            "complexity": {
+              "mean": 0.8842437783703208,
+              "std": 0.03734943268242396,
+              "zero_fraction": 0.0
+            }
+          },
+          "9": {
+            "min_bits": 8.0,
+            "mean_bits": 8.0,
+            "max_bits": 8.0,
+            "saturated_max_fraction": 1.0,
+            "element_mean_bits": 8.0,
+            "histogram": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 2000
+            },
+            "tiles": 2000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5068488518297672,
+                "std": 0.01992625414303039,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.86
+              },
+              "texture": {
+                "mean": 0.9368259560763836,
+                "std": 0.022339743589456142,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.31392281512916087,
+                "std": 0.09778928670426613,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.19227499994076788,
+                "std": 0.04967267202693788,
+                "zero_fraction": 0.001
+              },
+              "contour": {
+                "mean": 0.5221033633649349,
+                "std": 0.24972679757000024,
+                "zero_fraction": 0.0985
+              }
+            },
+            "qdq_tensor_bytes_per_image": 409600.0,
+            "bit_map_tensor_bytes_per_image": 16.0,
+            "ideal_bit_payload_bytes_per_image": 102400.0,
+            "complexity": {
+              "mean": 0.8749529931545258,
+              "std": 0.04478087258056517,
+              "zero_fraction": 0.0
+            }
+          }
+        }
+      },
+      "mapper_calibration": null,
+      "elapsed_seconds": 129.41057229900002,
+      "validation_logits": {
+        "4": {
+          "count": 32000,
+          "minimum": 7.5790886878967285,
+          "median": 8.851428985595703,
+          "maximum": 9.26026439666748,
+          "mean": 8.755147933959961,
+          "continuous_min": 7.99693489074707,
+          "continuous_max": 7.999429225921631,
+          "rounded_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            32000
+          ]
+        },
+        "6": {
+          "count": 8000,
+          "minimum": 7.6727824211120605,
+          "median": 8.881308555603027,
+          "maximum": 9.20991325378418,
+          "mean": 8.784960746765137,
+          "continuous_min": 7.997209548950195,
+          "continuous_max": 7.9994001388549805,
+          "rounded_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8000
+          ]
+        },
+        "9": {
+          "count": 2000,
+          "minimum": 7.285743236541748,
+          "median": 8.833396911621094,
+          "maximum": 9.166171073913574,
+          "mean": 8.714150428771973,
+          "continuous_min": 7.995891571044922,
+          "continuous_max": 7.999372482299805,
+          "rounded_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2000
+          ]
+        }
+      }
+    },
+    "adaptive_learned": {
+      "official": {
+        "AP": 0.33057197558860757,
+        "AP50": 0.453625375193531,
+        "AP75": 0.361222733334842,
+        "AP_small": 0.1774168186730571,
+        "AP_medium": 0.3712205533452035,
+        "AP_large": 0.4805752433366843
+      },
+      "converted_yolo": {
+        "mAP50": 0.4520328035364462,
+        "mAP50_95": 0.32969253488600486
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [
+        9,
+        25,
+        30,
+        34,
+        36,
+        42,
+        49,
+        61,
+        64,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        81
+      ],
+      "detections": 86199,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": null,
+      "tile_histogram": {
+        "2": 0,
+        "3": 4439,
+        "4": 33858,
+        "5": 3703,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "bit_diagnostics": {
+        "policy_mean_bits": 3.973333333333333,
+        "element_mean_bits": 3.9802857142857144,
+        "target_bits": 4,
+        "target_gap": -0.02666666666666684,
+        "levels": {
+          "4": {
+            "min_bits": 3.0,
+            "mean_bits": 3.981,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.981,
+            "histogram": {
+              "2": 0,
+              "3": 3332,
+              "4": 25944,
+              "5": 2724,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 32000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5055609875284135,
+                "std": 0.019484206350281807,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.88925
+              },
+              "texture": {
+                "mean": 0.843720082290005,
+                "std": 0.1283205645987679,
+                "zero_fraction": 3.125e-05
+              },
+              "gradient": {
+                "mean": 0.1496491613528177,
+                "std": 0.10636441159002796,
+                "zero_fraction": 3.125e-05
+              },
+              "edge": {
+                "mean": 0.16228093774581795,
+                "std": 0.0928431835163402,
+                "zero_fraction": 0.1506875
+              },
+              "contour": {
+                "mean": 0.49714501092769203,
+                "std": 0.30112725673511515,
+                "zero_fraction": 0.19096875
+              }
+            },
+            "qdq_tensor_bytes_per_image": 1638400.0,
+            "bit_map_tensor_bytes_per_image": 256.0,
+            "ideal_bit_payload_bytes_per_image": 203827.2,
+            "complexity": {
+              "mean": 0.8804040444605052,
+              "std": 0.037535120908386725,
+              "zero_fraction": 0.0
+            }
+          },
+          "6": {
+            "min_bits": 3.0,
+            "mean_bits": 3.999,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.999,
+            "histogram": {
+              "2": 0,
+              "3": 822,
+              "4": 6364,
+              "5": 814,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 8000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5054333279803396,
+                "std": 0.018849582634411385,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.88325
+              },
+              "texture": {
+                "mean": 0.9065347576178611,
+                "std": 0.03991839666816363,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.2844159946368891,
+                "std": 0.10669959830133915,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.20719500006060115,
+                "std": 0.07177992067806772,
+                "zero_fraction": 0.01325
+              },
+              "contour": {
+                "mean": 0.5265980308577418,
+                "std": 0.26402232716397295,
+                "zero_fraction": 0.109875
+              }
+            },
+            "qdq_tensor_bytes_per_image": 819200.0,
+            "bit_map_tensor_bytes_per_image": 64.0,
+            "ideal_bit_payload_bytes_per_image": 102374.4,
+            "complexity": {
+              "mean": 0.8823984874412417,
+              "std": 0.03868081294610379,
+              "zero_fraction": 0.0
+            }
+          },
+          "9": {
+            "min_bits": 3.0,
+            "mean_bits": 3.94,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.94,
+            "histogram": {
+              "2": 0,
+              "3": 285,
+              "4": 1550,
+              "5": 165,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 2000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5080856878757477,
+                "std": 0.022586419574388776,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.8405
+              },
+              "texture": {
+                "mean": 0.9356283411681652,
+                "std": 0.02258033926138486,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.3259152703862637,
+                "std": 0.09809782826241882,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.1954500000011176,
+                "std": 0.04859421222194396,
+                "zero_fraction": 0.001
+              },
+              "contour": {
+                "mean": 0.5227823270857335,
+                "std": 0.2506606277692302,
+                "zero_fraction": 0.0995
+              }
+            },
+            "qdq_tensor_bytes_per_image": 409600.0,
+            "bit_map_tensor_bytes_per_image": 16.0,
+            "ideal_bit_payload_bytes_per_image": 50432.0,
+            "complexity": {
+              "mean": 0.8761460987925529,
+              "std": 0.045363112701781984,
+              "zero_fraction": 0.0
+            }
+          }
+        }
+      },
+      "mapper_calibration": null,
+      "elapsed_seconds": 143.11244294,
+      "validation_logits": {
+        "4": {
+          "count": 32000,
+          "minimum": -1.7919244766235352,
+          "median": -0.5219297409057617,
+          "maximum": -0.11391639709472656,
+          "mean": -0.6180315613746643,
+          "continuous_min": 2.8570218086242676,
+          "continuous_max": 4.829309940338135,
+          "rounded_histogram": [
+            0,
+            3332,
+            25944,
+            2724,
+            0,
+            0,
+            0
+          ]
+        },
+        "6": {
+          "count": 8000,
+          "minimum": -1.8493766784667969,
+          "median": -0.49952220916748047,
+          "maximum": -0.1612987518310547,
+          "mean": -0.6023849248886108,
+          "continuous_min": 2.815676689147949,
+          "continuous_max": 4.758574962615967,
+          "rounded_histogram": [
+            0,
+            822,
+            6364,
+            814,
+            0,
+            0,
+            0
+          ]
+        },
+        "9": {
+          "count": 2000,
+          "minimum": -1.8423871994018555,
+          "median": -0.524113655090332,
+          "maximum": -0.2360401153564453,
+          "mean": -0.6496203541755676,
+          "continuous_min": 2.820615291595459,
+          "continuous_max": 4.647574424743652,
+          "rounded_histogram": [
+            0,
+            285,
+            1550,
+            165,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "adaptive_learned_shuffled": {
+      "official": {
+        "AP": 0.33241580630692785,
+        "AP50": 0.457013355529152,
+        "AP75": 0.36335218995335455,
+        "AP_small": 0.17964377827811642,
+        "AP_medium": 0.36995715912626703,
+        "AP_large": 0.486412593311974
+      },
+      "converted_yolo": {
+        "mAP50": 0.4554593251839798,
+        "mAP50_95": 0.33171760440941434
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [
+        9,
+        25,
+        30,
+        34,
+        36,
+        42,
+        49,
+        61,
+        64,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        81
+      ],
+      "detections": 85959,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": null,
+      "tile_histogram": {
+        "2": 0,
+        "3": 4439,
+        "4": 33858,
+        "5": 3703,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "bit_diagnostics": {
+        "policy_mean_bits": 3.973333333333333,
+        "element_mean_bits": 3.9802857142857144,
+        "target_bits": 4,
+        "target_gap": -0.02666666666666684,
+        "levels": {
+          "4": {
+            "min_bits": 3.0,
+            "mean_bits": 3.981,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.981,
+            "histogram": {
+              "2": 0,
+              "3": 3332,
+              "4": 25944,
+              "5": 2724,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 32000,
+            "descriptors": {},
+            "qdq_tensor_bytes_per_image": 1638400.0,
+            "bit_map_tensor_bytes_per_image": 256.0,
+            "ideal_bit_payload_bytes_per_image": 203827.2
+          },
+          "6": {
+            "min_bits": 3.0,
+            "mean_bits": 3.999,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.999,
+            "histogram": {
+              "2": 0,
+              "3": 822,
+              "4": 6364,
+              "5": 814,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 8000,
+            "descriptors": {},
+            "qdq_tensor_bytes_per_image": 819200.0,
+            "bit_map_tensor_bytes_per_image": 64.0,
+            "ideal_bit_payload_bytes_per_image": 102374.4
+          },
+          "9": {
+            "min_bits": 3.0,
+            "mean_bits": 3.94,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.94,
+            "histogram": {
+              "2": 0,
+              "3": 285,
+              "4": 1550,
+              "5": 165,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 2000,
+            "descriptors": {},
+            "qdq_tensor_bytes_per_image": 409600.0,
+            "bit_map_tensor_bytes_per_image": 16.0,
+            "ideal_bit_payload_bytes_per_image": 50432.0
+          }
+        }
+      },
+      "mapper_calibration": null,
+      "elapsed_seconds": 193.428758465,
+      "validation_logits": {
+        "4": {
+          "count": 32000,
+          "minimum": -1.7919244766235352,
+          "median": -0.5219297409057617,
+          "maximum": -0.11391639709472656,
+          "mean": -0.6180315613746643,
+          "continuous_min": 2.8570218086242676,
+          "continuous_max": 4.829309940338135,
+          "rounded_histogram": [
+            0,
+            3332,
+            25944,
+            2724,
+            0,
+            0,
+            0
+          ]
+        },
+        "6": {
+          "count": 8000,
+          "minimum": -1.8493766784667969,
+          "median": -0.49952220916748047,
+          "maximum": -0.1612987518310547,
+          "mean": -0.6023849248886108,
+          "continuous_min": 2.815676689147949,
+          "continuous_max": 4.758574962615967,
+          "rounded_histogram": [
+            0,
+            822,
+            6364,
+            814,
+            0,
+            0,
+            0
+          ]
+        },
+        "9": {
+          "count": 2000,
+          "minimum": -1.8423871994018555,
+          "median": -0.524113655090332,
+          "maximum": -0.2360401153564453,
+          "mean": -0.6496203541755676,
+          "continuous_min": 2.820615291595459,
+          "continuous_max": 4.647574424743652,
+          "rounded_histogram": [
+            0,
+            285,
+            1550,
+            165,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "adaptive_bias_calibrated": {
+      "official": {
+        "AP": 0.33258142374537836,
+        "AP50": 0.45433593398242533,
+        "AP75": 0.363190795071692,
+        "AP_small": 0.17575663024719898,
+        "AP_medium": 0.3683710717371474,
+        "AP_large": 0.48610974061564965
+      },
+      "converted_yolo": {
+        "mAP50": 0.4527721349631419,
+        "mAP50_95": 0.3317720985762092
+      },
+      "input_digest_sha256": "0c76790c9643335581878f525b471219a7208836a1a61549bda882014a67c1d5",
+      "observed_calibration_ids": [
+        9,
+        25,
+        30,
+        34,
+        36,
+        42,
+        49,
+        61,
+        64,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        81
+      ],
+      "detections": 86189,
+      "converted_targets": 3504,
+      "raw_max_abs_vs_direct": null,
+      "tile_histogram": {
+        "2": 0,
+        "3": 4768,
+        "4": 35035,
+        "5": 2197,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "bit_diagnostics": {
+        "policy_mean_bits": 3.9296562500000003,
+        "element_mean_bits": 3.9361607142857142,
+        "target_bits": 4,
+        "target_gap": -0.0703437499999997,
+        "levels": {
+          "4": {
+            "min_bits": 3.0,
+            "mean_bits": 3.93884375,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.93884375,
+            "histogram": {
+              "2": 0,
+              "3": 3598,
+              "4": 26761,
+              "5": 1641,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 32000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5055609875284135,
+                "std": 0.019484206350281807,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.88925
+              },
+              "texture": {
+                "mean": 0.843720082290005,
+                "std": 0.1283205645987679,
+                "zero_fraction": 3.125e-05
+              },
+              "gradient": {
+                "mean": 0.1496491613528177,
+                "std": 0.10636441159002796,
+                "zero_fraction": 3.125e-05
+              },
+              "edge": {
+                "mean": 0.16228093774581795,
+                "std": 0.0928431835163402,
+                "zero_fraction": 0.1506875
+              },
+              "contour": {
+                "mean": 0.49714501092769203,
+                "std": 0.30112725673511515,
+                "zero_fraction": 0.19096875
+              }
+            },
+            "qdq_tensor_bytes_per_image": 1638400.0,
+            "bit_map_tensor_bytes_per_image": 256.0,
+            "ideal_bit_payload_bytes_per_image": 201668.8,
+            "complexity": {
+              "mean": 0.8804040444605052,
+              "std": 0.037535120908386725,
+              "zero_fraction": 0.0
+            }
+          },
+          "6": {
+            "min_bits": 3.0,
+            "mean_bits": 3.947625,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.947625,
+            "histogram": {
+              "2": 0,
+              "3": 885,
+              "4": 6649,
+              "5": 466,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 8000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5054507264345884,
+                "std": 0.019062710090877566,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.885125
+              },
+              "texture": {
+                "mean": 0.9063240579254925,
+                "std": 0.04040118581202677,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.284424979497795,
+                "std": 0.10673401438049371,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.20679375007376075,
+                "std": 0.07173916294587772,
+                "zero_fraction": 0.013125
+              },
+              "contour": {
+                "mean": 0.5263151019215584,
+                "std": 0.26470805945571263,
+                "zero_fraction": 0.111375
+              }
+            },
+            "qdq_tensor_bytes_per_image": 819200.0,
+            "bit_map_tensor_bytes_per_image": 64.0,
+            "ideal_bit_payload_bytes_per_image": 101059.2,
+            "complexity": {
+              "mean": 0.8822154412344098,
+              "std": 0.03885899531703536,
+              "zero_fraction": 0.0
+            }
+          },
+          "9": {
+            "min_bits": 3.0,
+            "mean_bits": 3.9025,
+            "max_bits": 5.0,
+            "saturated_max_fraction": 0.0,
+            "element_mean_bits": 3.9025,
+            "histogram": {
+              "2": 0,
+              "3": 285,
+              "4": 1625,
+              "5": 90,
+              "6": 0,
+              "7": 0,
+              "8": 0
+            },
+            "tiles": 2000,
+            "descriptors": {
+              "fractal": {
+                "mean": 0.5079086497724056,
+                "std": 0.022478649243563967,
+                "zero_fraction": 0.0,
+                "fallback_value_fraction": 0.849
+              },
+              "texture": {
+                "mean": 0.9352696376144886,
+                "std": 0.02297188041984142,
+                "zero_fraction": 0.0
+              },
+              "gradient": {
+                "mean": 0.32646412578225137,
+                "std": 0.09803954810890718,
+                "zero_fraction": 0.0
+              },
+              "edge": {
+                "mean": 0.19583500029053538,
+                "std": 0.049249393382240214,
+                "zero_fraction": 0.0005
+              },
+              "contour": {
+                "mean": 0.524460064470768,
+                "std": 0.2516890339481646,
+                "zero_fraction": 0.096
+              }
+            },
+            "qdq_tensor_bytes_per_image": 409600.0,
+            "bit_map_tensor_bytes_per_image": 16.0,
+            "ideal_bit_payload_bytes_per_image": 49952.0,
+            "complexity": {
+              "mean": 0.8766659301817417,
+              "std": 0.04565732797968083,
+              "zero_fraction": 0.0
+            }
+          }
+        }
+      },
+      "mapper_calibration": {
+        "ids": [
+          9,
+          25,
+          30,
+          34,
+          36,
+          42,
+          49,
+          61,
+          64,
+          71,
+          72,
+          73,
+          74,
+          77,
+          78,
+          81
+        ],
+        "bias_offset": -9.396564960479738,
+        "fitted_policy_mean": 3.9996744791666665,
+        "before": {
+          "4": {
+            "count": 1024,
+            "minimum": 7.767366886138916,
+            "median": 8.894807815551758,
+            "maximum": 9.16195297241211,
+            "mean": 8.773659706115723,
+            "continuous_min": 7.997461318969727,
+            "continuous_max": 7.999370574951172,
+            "rounded_histogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1024
+            ]
+          },
+          "6": {
+            "count": 256,
+            "minimum": 7.795274257659912,
+            "median": 8.941802978515625,
+            "maximum": 9.16165828704834,
+            "mean": 8.859481811523438,
+            "continuous_min": 7.997531414031982,
+            "continuous_max": 7.9993696212768555,
+            "rounded_histogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              256
+            ]
+          },
+          "9": {
+            "count": 64,
+            "minimum": 7.751476764678955,
+            "median": 8.862741470336914,
+            "maximum": 9.13286018371582,
+            "mean": 8.75212287902832,
+            "continuous_min": 7.997420310974121,
+            "continuous_max": 7.999351978302002,
+            "rounded_histogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ]
+          }
+        },
+        "after": {
+          "4": {
+            "count": 1024,
+            "minimum": -1.6291985511779785,
+            "median": -0.5017576217651367,
+            "maximum": -0.23461246490478516,
+            "mean": -0.6229054927825928,
+            "continuous_min": 2.9836411476135254,
+            "continuous_max": 4.649686813354492,
+            "rounded_histogram": [
+              0,
+              127,
+              795,
+              102,
+              0,
+              0,
+              0
+            ]
+          },
+          "6": {
+            "count": 256,
+            "minimum": -1.6012911796569824,
+            "median": -0.45476245880126953,
+            "maximum": -0.2349071502685547,
+            "mean": -0.5370826721191406,
+            "continuous_min": 3.006807327270508,
+            "continuous_max": 4.649250507354736,
+            "rounded_histogram": [
+              0,
+              18,
+              202,
+              36,
+              0,
+              0,
+              0
+            ]
+          },
+          "9": {
+            "count": 64,
+            "minimum": -1.6450886726379395,
+            "median": -0.5338239669799805,
+            "maximum": -0.2637052536010742,
+            "mean": -0.6444422006607056,
+            "continuous_min": 2.9706430435180664,
+            "continuous_max": 4.60671854019165,
+            "rounded_histogram": [
+              0,
+              7,
+              53,
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 125.53109682800005,
+      "validation_logits": {
+        "4": {
+          "count": 32000,
+          "minimum": -1.8174762725830078,
+          "median": -0.5451364517211914,
+          "maximum": -0.13630104064941406,
+          "mean": -0.6414177417755127,
+          "continuous_min": 2.8384218215942383,
+          "continuous_max": 4.795864105224609,
+          "rounded_histogram": [
+            0,
+            3598,
+            26761,
+            1641,
+            0,
+            0,
+            0
+          ]
+        },
+        "6": {
+          "count": 8000,
+          "minimum": -1.8753719329833984,
+          "median": -0.5222434997558594,
+          "maximum": -0.18112659454345703,
+          "mean": -0.6271333694458008,
+          "continuous_min": 2.7975282669067383,
+          "continuous_max": 4.729050636291504,
+          "rounded_histogram": [
+            0,
+            885,
+            6649,
+            466,
+            0,
+            0,
+            0
+          ]
+        },
+        "9": {
+          "count": 2000,
+          "minimum": -1.8711447715759277,
+          "median": -0.5376882553100586,
+          "maximum": -0.23865604400634766,
+          "mean": -0.6689813137054443,
+          "continuous_min": 2.8004560470581055,
+          "continuous_max": 4.643705368041992,
+          "rounded_histogram": [
+            0,
+            285,
+            1625,
+            90,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "learned_mapper_sha256": "d13aad05653494e4e1982618062a8f1bce6c103be79ea3a555e047ff9eb82486",
+  "threads_by_mode": {
+    "direct_fp32": 2,
+    "repo_fp32_bypass": 2,
+    "uniform4": 2,
+    "uniform8": 2,
+    "adaptive_untrained": 2,
+    "adaptive_learned": 2,
+    "adaptive_learned_shuffled": 2,
+    "adaptive_bias_calibrated": 2
+  }
+}
