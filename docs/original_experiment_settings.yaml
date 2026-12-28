@@ -60,6 +60,13 @@ deployment_measurements:
   arxiv_v2_section_v_f:
     cse_precomputed_map_fps: 151
     cse_online_approx_fps: 127
+  arxiv_v3_section_v_f:
+    source: https://arxiv.org/html/2511.12976v3
+    cse_online_approx_fps: 127
+    cse_precomputed_map_fps: 151
+    precomputed_energy_j_per_image: 0.14
+    verification: manuscript_reported_not_timed_by_reference_runner
+  # Retained as historical correspondence, not the timing labels in arXiv v3.
   later_author_account:
     cse_live_fps: 151
     cse_fast_live_fps: 158

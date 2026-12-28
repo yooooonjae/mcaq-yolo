@@ -32,8 +32,10 @@ format. Validation is used for checkpoint selection. A configured test split is
 evaluated only after training and loading the selected checkpoint. Set `data.test`
 in the training config to override the data YAML's test path, or set it to `null`
 to explicitly disable test evaluation. `--data` takes all split paths from the new
-data YAML. Test image paths must be disjoint from both train and validation;
-resolved path overlap is rejected (this is not an image-content duplicate check).
+data YAML. All configured splits must be pairwise disjoint, even without a test set.
+At initialization the runner rejects shared resolved image paths and identical
+file bytes under different names (SHA-256). This does not detect re-encoding,
+crops, or visually similar frames. Keep related scenes grouped at split creation.
 Without a test split, final results are explicitly marked `validation_only`.
 
 ```bash
@@ -125,14 +127,15 @@ For a grid-only comparison, run the same seeds, initialization and schedule with
 achieved bit budgets and per-level descriptor statistics; a common bit target
 alone does not guarantee equal achieved cost. Existing scalar `grid_size`
 configurations preserve uniform-grid behavior. Keep the saved resolved config
-beside its checkpoint to reproduce its grid policy during inference. The manuscript reports the same rounded CSE AP50 after re-evaluation;
-throughput with the revised grids requires a separate timing run.
+beside its checkpoint to reproduce its grid policy during inference. Paper-reported
+accuracy is not a measurement of this checkout; deployment timings likewise
+require a separate run with matching assets and hardware.
 
 Every run saves `manifest.json` (configuration, package versions, source hashes,
 available input hashes), `resolved_config.yaml`, `history.jsonl`, `best.pt`,
 `last.pt`, and `result.json` (selected checkpoint hash and evaluation at the final
 inference policy). `dataset_index.json` includes every configured split, including
-test, and label hashes. Selection uses final-stage validation mAP50. The result records
+test, with image and label SHA-256 hashes (null for a missing background label). Selection uses final-stage validation mAP50. The result records
 `selection_split=val`, selection method, `evaluation_split`, `evaluation_scope`, and
 the evaluator `protocol`/`protocol_details`. If the selection regime is never reached,
 the final-epoch fallback is labeled explicitly. Short smoke runs are marked through

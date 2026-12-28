@@ -150,11 +150,11 @@ def _tiny_training_config(tmp_path):
     from ultralytics import YOLO
     weights = tmp_path / 'initial.pt'
     YOLO('yolov8n.yaml').save(weights)
-    for split in ('train', 'val'):
+    for split_id, split in enumerate(('train', 'val')):
         (tmp_path / 'images' / split).mkdir(parents=True)
         (tmp_path / 'labels' / split).mkdir(parents=True)
         for i in range(2):
-            pixels = np.random.default_rng(i).integers(0, 256, (64, 64, 3), dtype=np.uint8)
+            pixels = np.random.default_rng([split_id, i]).integers(0, 256, (64, 64, 3), dtype=np.uint8)
             Image.fromarray(pixels).save(tmp_path / 'images' / split / f'{i}.png')
             (tmp_path / 'labels' / split / f'{i}.txt').write_text('0 .5 .5 .3 .3\n')
     data = tmp_path / 'data.yaml'

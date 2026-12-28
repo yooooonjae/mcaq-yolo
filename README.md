@@ -35,19 +35,19 @@ cd mcaq-yolo
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# Install package (builds the CUDA kernel — requires torch + CUDA toolkit/nvcc)
+# Install the package (CUDA extension is optional)
 pip install -e .
 ```
 
-**CPU-only machines** (no CUDA toolkit): `pip install -e .` will fail while
-building the CUDA extension. Install the dependencies and use the package
-from the repo root instead — quantization automatically falls back to the
-(slower) pure-PyTorch implementation:
+**CPU-only machines:** the installer supports a pure-PyTorch fallback. To
+explicitly skip compiling the extension in a POSIX shell:
 
 ```bash
-pip install -r requirements.txt
-python -m mcaq_yolo.train --config configs/train_config.yaml --device cpu
+MCAQ_SKIP_CUDA=1 pip install -e .
+mcaq-yolo-train --config configs/train_config.yaml --device cpu
 ```
+
+Configure the dataset and model paths before training (see below).
 
 ### Training
 ```bash
@@ -88,13 +88,13 @@ COCOeval on converted YOLO boxes and reports original-image size AP; it requires
 `pip install pycocotools` and is distinct from full COCO annotation evaluation.
 Incompatible splits and metric protocols are separated during aggregation.
 See [the protocol and exact-budget paired shuffle](docs/controlled_experiments.md).
-The revised manuscript reports 85.6% CSE mAP@0.5 (rounded to one decimal)
-for both the original configuration and the corrected-schedule re-evaluation.
-[arXiv v2, Sec. V-F](https://arxiv.org/abs/2511.12976v2) reports approximately
-127 FPS with per-frame map construction and 151 FPS with precomputed maps.
-The [provenance record](docs/original_experiment_settings.yaml) also preserves
-a later author account assigning 151 FPS to live inference. These are competing
-descriptions of the historical measurement; neither times this reference runner.
+[arXiv v3, Tables II and VI](https://arxiv.org/html/2511.12976v3) reports
+85.6% CSE AP50, about 127 FPS with per-frame map construction, and 151 FPS
+when reusing precomputed image-specific maps. These are **paper results**,
+not measurements of this checkout. The reference runner performs activation
+quantize/dequantize (QDQ); it does not produce packed W4 weights or execute
+native INT4 convolutions. A passing test suite does not verify the reported
+accuracy, artifact size, or TensorRT throughput.
 
 ### Inference
 ```bash

@@ -1,5 +1,8 @@
 """Held-out evaluation, real work accounting, and protocol separation."""
+import hashlib
 import json
+import shutil
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -15,7 +18,8 @@ def dataset_yaml(tmp_path):
         (tmp_path / 'images' / split).mkdir(parents=True)
         (tmp_path / 'labels' / split).mkdir(parents=True)
         for index in range(count):
-            pixels = np.random.default_rng(index).integers(0, 256, (64, 64, 3), dtype=np.uint8)
+            rng = np.random.default_rng({'train': 100, 'val': 200, 'test': 300}[split] + index)
+            pixels = rng.integers(0, 256, (64, 64, 3), dtype=np.uint8)
             Image.fromarray(pixels).save(tmp_path / 'images' / split / f'{index}.png')
             (tmp_path / 'labels' / split / f'{index}.txt').write_text('0 0.5 0.5 0.3 0.3\n')
     path = tmp_path / 'data.yaml'
@@ -46,6 +50,23 @@ def test_dataset_yaml_test_split_is_loaded_and_override_can_disable_it(dataset_y
 def test_explicit_test_override_rejects_validation_image_overlap(dataset_yaml):
     trainer = _dataset_trainer(dict(yaml_path=str(dataset_yaml), test='images/val'))
     with pytest.raises(ValueError, match='overlap'):
+        trainer._init_datasets()
+
+
+def test_train_validation_path_overlap_without_test(dataset_yaml):
+    trainer = _dataset_trainer(dict(yaml_path=str(dataset_yaml), val='images/train', test=None))
+    with pytest.raises(ValueError, match='train/val image paths overlap'):
+        trainer._init_datasets()
+
+
+@pytest.mark.parametrize('source,target', [('train', 'val'), ('train', 'test'), ('val', 'test')])
+def test_dataset_init_rejects_byte_copies_across_splits(dataset_yaml, source, target):
+    root = dataset_yaml.parent / 'images'
+    # Same bytes, different resolved paths (including train/val with no test).
+    shutil.copyfile(root / source / '0.png', root / target / '0.png')
+    overrides = {'test': None} if target == 'val' else {}
+    trainer = _dataset_trainer(dict(yaml_path=str(dataset_yaml), **overrides))
+    with pytest.raises(ValueError, match=f'{source}/{target} image bytes overlap'):
         trainer._init_datasets()
 
 
@@ -104,6 +125,9 @@ def test_real_training_evaluates_test_only_after_selection_and_counts_partial_ba
         sum(row['train']['training_wall_seconds'] for row in history))
     index = json.loads((trainer.output_dir / 'dataset_index.json').read_text())
     assert ('test' in index) is held_out
+    for rows in index.values():
+        for row in rows:
+            assert row['image_sha256'] == hashlib.sha256(Path(row['image']).read_bytes()).hexdigest()
 
 
 def test_collector_does_not_pool_validation_test_or_metric_protocols(tmp_path):
