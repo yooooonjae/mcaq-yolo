@@ -1,0 +1,313 @@
+{
+  "checkpoint_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "torch_version": "2.9.1+cpu",
+  "ultralytics_version": "8.4.63",
+  "args": {
+    "imgsz": 640,
+    "batch": 1,
+    "rect": false,
+    "device": "cpu",
+    "half": false,
+    "workers": 0,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "augment": false,
+    "plots": false,
+    "agnostic_nms": false,
+    "save_json": false,
+    "verbose": false
+  },
+  "torch_cpu_threads": 2,
+  "input_shapes": [
+    [
+      3,
+      640,
+      640
+    ]
+  ],
+  "num_images": 64,
+  "ultralytics_metrics": {
+    "metrics/precision(B)": 0.5288504590257935,
+    "metrics/recall(B)": 0.5684726928218421,
+    "metrics/mAP50(B)": 0.5969973748903832,
+    "metrics/mAP50-95(B)": 0.4450409101873343,
+    "fitness": 0.4450409101873343
+  },
+  "tensor_hashes": [
+    {
+      "file_name": "000000000139.jpg",
+      "tensor_sha256": "283aa059962794ce12f4ba803f31ee77823c43ce514b4837f2abc00bf8d2ae6c"
+    },
+    {
+      "file_name": "000000000285.jpg",
+      "tensor_sha256": "22aaed4bf201a0cf5dd31e47fb08d66b5e05a66e7f74a7c45eea119fceaea5f4"
+    },
+    {
+      "file_name": "000000000632.jpg",
+      "tensor_sha256": "d5adcba5ea6e5f4fbe18f62d2f2e70b11cd790953f491db8f17fd88175cca463"
+    },
+    {
+      "file_name": "000000000724.jpg",
+      "tensor_sha256": "24331f82f2f58f5721b9cb8c54f6a72ae5b316b353e15e49e8d9d6ccb8f5b2c6"
+    },
+    {
+      "file_name": "000000000776.jpg",
+      "tensor_sha256": "cef3962a331c6b010a9ab9dacf3a6744fb0dc657b8ac56477ac33480ffe4c9c0"
+    },
+    {
+      "file_name": "000000000785.jpg",
+      "tensor_sha256": "393777cb27b9ab122b956eb3ef038a1d9162402f46ea216b6a4e7ae08625df75"
+    },
+    {
+      "file_name": "000000000802.jpg",
+      "tensor_sha256": "7bfb9fb2a70e515f5d050205720f5fdc076b6ed124cc181693caec40454a806e"
+    },
+    {
+      "file_name": "000000000872.jpg",
+      "tensor_sha256": "fc325fbbe9b5e4904fef1b7282c90f643b66bd04f435f31f0f51160863670823"
+    },
+    {
+      "file_name": "000000000885.jpg",
+      "tensor_sha256": "c8d2070d8248349683f546217e6f43b29a723ad63d3477f4b99176c2da2728b1"
+    },
+    {
+      "file_name": "000000001000.jpg",
+      "tensor_sha256": "46d9ad64bb7ca2ff35de638c9604fc6e5a4086bb391ba3220212323cfca610ce"
+    },
+    {
+      "file_name": "000000001268.jpg",
+      "tensor_sha256": "203bcb9d863317cd5ae2f138f0de7b23ce1764f7e4f393bf3d93e8d95161866d"
+    },
+    {
+      "file_name": "000000001296.jpg",
+      "tensor_sha256": "ada14191d570fc5960eb0725a2a5e3c557d881e9a193732d146cd7b3fc50aa91"
+    },
+    {
+      "file_name": "000000001353.jpg",
+      "tensor_sha256": "dc65760516ff341d97e8c7e122f80cd0413532e61072c09ac385715f39133c19"
+    },
+    {
+      "file_name": "000000001425.jpg",
+      "tensor_sha256": "8a05f9489884925d485277c594e8abf9f078566552c40e3eb5876299846003bb"
+    },
+    {
+      "file_name": "000000001490.jpg",
+      "tensor_sha256": "d987da6b5fa47d29cef91af9998a768cb83832b9d9d29b0e5e75e600b2f5dea1"
+    },
+    {
+      "file_name": "000000001503.jpg",
+      "tensor_sha256": "554bf3cb9cf9d3c5723799babda411f496e9590b260f94e43d37d134417a802a"
+    },
+    {
+      "file_name": "000000001532.jpg",
+      "tensor_sha256": "79058c1e6493f3948eb5bf66ca7d02c1fb2c39d7aa20ddd70186337e9ec1f1c7"
+    },
+    {
+      "file_name": "000000001584.jpg",
+      "tensor_sha256": "b91660c6439bf35e57b4456c3321cd12eac798ac28bb727e5594a3bbfee15d67"
+    },
+    {
+      "file_name": "000000001675.jpg",
+      "tensor_sha256": "71f1730f62a4f79420dec9a9a5d35a9da426b6e99bea2d840a6634933a445761"
+    },
+    {
+      "file_name": "000000001761.jpg",
+      "tensor_sha256": "dcb20b91215c902e4f49ce5a8135b79b2b907f637828025d4cd90cc5eaa47187"
+    },
+    {
+      "file_name": "000000001818.jpg",
+      "tensor_sha256": "96e5a9ccab2b656ae21ceb7fb5882651ce22d427acee61b230301066f83b6cfd"
+    },
+    {
+      "file_name": "000000001993.jpg",
+      "tensor_sha256": "3f577d5f6bca81a4f8459970c5bd4e658da45ac35b3f7d91d291212cda54b501"
+    },
+    {
+      "file_name": "000000002006.jpg",
+      "tensor_sha256": "b7a69b918c2541b5386e25689eb4c7cb28a4f28ee14a5bb74bb195ec8ffe4194"
+    },
+    {
+      "file_name": "000000002149.jpg",
+      "tensor_sha256": "be632a724b4787e44225e296b69c334729458c76d97db5736421ea57e616e8b4"
+    },
+    {
+      "file_name": "000000002153.jpg",
+      "tensor_sha256": "6ce50bbbf936fc4a2ee28ab5f384750a841a05549050d5c53a3b38e93f04bf1d"
+    },
+    {
+      "file_name": "000000002157.jpg",
+      "tensor_sha256": "4c7ea658bec1f26dff309406a2c6889cf39d7c7d31ce6c6cfbeb0f2d2e83fa41"
+    },
+    {
+      "file_name": "000000002261.jpg",
+      "tensor_sha256": "5eba15d71b188fb4dab48d94132918c71836b943fb70fb79af3f3b8c00e36906"
+    },
+    {
+      "file_name": "000000002299.jpg",
+      "tensor_sha256": "97167e7ccef8cb00ee26ca32055eda9df07256f7e83085183ddba5ad34cfd5d0"
+    },
+    {
+      "file_name": "000000002431.jpg",
+      "tensor_sha256": "afcc941b107c22009b32271918b9374ad52c7b96d55cdda9f1e4233e0e77525a"
+    },
+    {
+      "file_name": "000000002473.jpg",
+      "tensor_sha256": "d9dd6e2de7fb3a6897f530d0a30bc9dd71e6dd85d75058412aac3db0c8b56563"
+    },
+    {
+      "file_name": "000000002532.jpg",
+      "tensor_sha256": "d18a4aad70cae41cab8cb88f5d190e2e318335b3629b03932f962d1f8fa10a9c"
+    },
+    {
+      "file_name": "000000002587.jpg",
+      "tensor_sha256": "ef8924dd3e99284396d20340b131977c6bbe97ec3a644d55a6f204ad26ce8346"
+    },
+    {
+      "file_name": "000000002592.jpg",
+      "tensor_sha256": "6ffe3a9aaa2f6a65f701e77c7f1782c8b8a63aa58170ec84fb4db312abb84909"
+    },
+    {
+      "file_name": "000000002685.jpg",
+      "tensor_sha256": "8bfa287cbf0faa4671072557e883cef85a612bf70ba606d6833e1ef3ddebf168"
+    },
+    {
+      "file_name": "000000002923.jpg",
+      "tensor_sha256": "d820c35286df542652e87522a166f12db760cc08cb98f311f6a12b270d32c3b1"
+    },
+    {
+      "file_name": "000000003156.jpg",
+      "tensor_sha256": "8f4df4451b9ae9ebe60046dfa867ac9c9f902a5c1175d650a95c0b4de1f1afdb"
+    },
+    {
+      "file_name": "000000003255.jpg",
+      "tensor_sha256": "d9797e25cfbf6c9ded9a3cece5f95a4791d319dc4d8a0851f3a6fe4247717840"
+    },
+    {
+      "file_name": "000000003501.jpg",
+      "tensor_sha256": "bd6c400cc36f5e992517d28852efd17182f12584f35335c6ed81947974e318e3"
+    },
+    {
+      "file_name": "000000003553.jpg",
+      "tensor_sha256": "06f5c9baeb5c41e4406fccbee3c51a1202e6698355bb69022d09d469d5900248"
+    },
+    {
+      "file_name": "000000003661.jpg",
+      "tensor_sha256": "0f0f2499af80bd4c493b366e3418c81d78872a0d22395ad34c05eb81b8357ae3"
+    },
+    {
+      "file_name": "000000003845.jpg",
+      "tensor_sha256": "52867de6e0358f5827ffe0f29053625d6839d9ffebded9989c4eb2e9f2490cb1"
+    },
+    {
+      "file_name": "000000003934.jpg",
+      "tensor_sha256": "4930303786d780d299480b3a5a3143bcf6a9bb98d1d02c73d699990e4cc37623"
+    },
+    {
+      "file_name": "000000004134.jpg",
+      "tensor_sha256": "af217e9f120399d18212f2f3116dd513196902fbd896e7d5ea64ca8843a15e49"
+    },
+    {
+      "file_name": "000000004395.jpg",
+      "tensor_sha256": "e3d8d4352df4c2c67ba9d1033293f490c4ecbb7965a697eac3c66cd3aff0d943"
+    },
+    {
+      "file_name": "000000004495.jpg",
+      "tensor_sha256": "6cc7a4b861b9af22f5a740cecc8fcab4f9a50cbd7d4db8ec3dc5b761191bee6c"
+    },
+    {
+      "file_name": "000000004765.jpg",
+      "tensor_sha256": "303490ee6afb14e286d514d8b45561b28f31b81377d5a0d904a9427152dd07b5"
+    },
+    {
+      "file_name": "000000004795.jpg",
+      "tensor_sha256": "8f37f0602286d2188e674e4b381ab6976b58efa0fa24efbabf8e4fe1fedd7075"
+    },
+    {
+      "file_name": "000000005001.jpg",
+      "tensor_sha256": "f6835870a53bc377149ed175edb067063d1a65dff3a1c826236837672d3c9f81"
+    },
+    {
+      "file_name": "000000005037.jpg",
+      "tensor_sha256": "5368ecde04312c4bce3d007cd418ee7f15ac83b0cbd3357675c5d4480efed523"
+    },
+    {
+      "file_name": "000000005060.jpg",
+      "tensor_sha256": "6f12a917c462beeebe2f73e1f5a416b9fe777448593b8a407685530248600483"
+    },
+    {
+      "file_name": "000000005193.jpg",
+      "tensor_sha256": "f2499c0bca947918ca6530246b3272861167a6396bdf7c0febd11e628a3cdf79"
+    },
+    {
+      "file_name": "000000005477.jpg",
+      "tensor_sha256": "7d1357d4e26ae0d82a7a1f4d64ff9bf189c74b3644ef1d1e1daf68c931fc38ee"
+    },
+    {
+      "file_name": "000000005503.jpg",
+      "tensor_sha256": "be2d9234aafb15c4f9f1a82b3fc2f81c646edde0bcd66e5d4bda03ada8b59268"
+    },
+    {
+      "file_name": "000000005529.jpg",
+      "tensor_sha256": "1446c3adc4c8f6228ed35fac6096f1a92c95f29e97efb5b59ccfdb0b05279a13"
+    },
+    {
+      "file_name": "000000005586.jpg",
+      "tensor_sha256": "59b1adbad6ee4b673b891f0ece074f472f578ad77eafb15a028bf94efb7ffd98"
+    },
+    {
+      "file_name": "000000005600.jpg",
+      "tensor_sha256": "3984c1c2c72b04ae9e6e5c0f7029bafc8aca6cf6f5ed90b5dd84b676f55ce781"
+    },
+    {
+      "file_name": "000000005992.jpg",
+      "tensor_sha256": "dc5237cdad17cb0847a00006215a58432aedbd8766ebd464ddab05b6b5f53320"
+    },
+    {
+      "file_name": "000000006012.jpg",
+      "tensor_sha256": "56a430bcde2e172df45505afc285292eecefb33578aaafadc3072886ab5f7759"
+    },
+    {
+      "file_name": "000000006040.jpg",
+      "tensor_sha256": "d5ae205d9769b8b712ab56022e0ec2f134ccad925bba1bd0472ae3216a4e3b5d"
+    },
+    {
+      "file_name": "000000006213.jpg",
+      "tensor_sha256": "1177e7ae6b697fa29ff0aba15406e98c15da59b54b8f713e64c823f3aacc6292"
+    },
+    {
+      "file_name": "000000006460.jpg",
+      "tensor_sha256": "fbd87865a337fb4b2a7c392b55d9e2d39873a5f11bb6261aeeae61a8ebc49d82"
+    },
+    {
+      "file_name": "000000006471.jpg",
+      "tensor_sha256": "8ea60af0831927528b03885bcd1a1af9e91baf41689932f25c04e0896505d673"
+    },
+    {
+      "file_name": "000000006614.jpg",
+      "tensor_sha256": "1af63c559b9377754bad3c1a69f2a7ba99188dfa5861ab1c234676c60dd8d3ba"
+    },
+    {
+      "file_name": "000000006723.jpg",
+      "tensor_sha256": "0648a102e25d355ac49c35bc8230c48df3d175ddecb5fed7acf3f6e461a62b7f"
+    }
+  ],
+  "num_prediction_rows": 11477,
+  "official_coco_annotation_subset_metrics": {
+    "AP50_95": 0.45223527496374766,
+    "AP50": 0.605676694038524,
+    "AP75": 0.48966399394027704,
+    "AP_small": 0.3105972769508335,
+    "AP_medium": 0.4522245459035463,
+    "AP_large": 0.7248207101544203,
+    "AR1": 0.36928410753670876,
+    "AR10": 0.6131424233021486,
+    "AR100": 0.6544608663855613,
+    "AR_small": 0.4459214408756357,
+    "AR_medium": 0.6793932167461578,
+    "AR_large": 0.8353451178451179
+  },
+  "zero_area_clipped_predictions_dropped": 0,
+  "annotation_sha256": "c4e63e76f0146dab2f1d22fbd21f499464eb157fca5d6d181a841cbd43df90fb",
+  "paired_dataloader_input_hashes_match": true
+}
