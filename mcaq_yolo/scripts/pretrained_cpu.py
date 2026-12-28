@@ -1,6 +1,7 @@
 """Evaluate identical pretrained YOLOv8n weights on a real COCO validation subset.
 
-Runs CPU inference and range calibration only. No optimizer or weight updates.
+Runs CPU inference and range calibration. Opt-in mapper calibration changes
+one mapper bias only; no detector weight update or optimizer step.
 """
 import argparse
 from collections import Counter
@@ -21,6 +22,7 @@ from ultralytics.utils.ops import scale_boxes, xywh2xyxy
 from ..models.mcaq_yolo import MCAQYOLO
 from ..utils.bit_diagnostics import BitDiagnostics
 from ..utils.protocol_evaluation import evaluate_detections
+from .mapper_calibration import logits_by_level, summarize, fit_bias
 
 
 def checksum(path):
@@ -62,6 +64,7 @@ def main(argv=None):
     p.add_argument("--calibration-count", type=int, default=16)
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--mapper-calibration", action="store_true", help="add label-free bias calibration and exact-budget shuffle diagnostic")
     args = p.parse_args(argv)
     if min(args.threads, args.calibration_count) < 1:
         p.error("threads and calibration-count must be positive")
@@ -90,16 +93,38 @@ def main(argv=None):
                    versions={k: version(k) for k in ["torch","torchvision","ultralytics","pycocotools","numpy","opencv-python"]},
                    modes={})
     reference = YOLO(str(args.weights)).model.float().eval()
-    # All four wrappers start from exactly the same disk checkpoint and RNG state.
+    # Each wrapper starts from exactly the same disk checkpoint and RNG state.
     variants = [("direct_fp32", None), ("repo_fp32_bypass", None), ("uniform4", 4),
                 ("uniform8", 8), ("adaptive_untrained", 4)]
+    if args.mapper_calibration:
+        variants += [("adaptive_bias_calibrated", 4), ("adaptive_bias_shuffled", 4)]
     for name, bits in variants:
         torch.manual_seed(args.seed)
         q = None
+        fitted = None
+        logit_records = {}
         if name != "direct_fp32":
             q = MCAQYOLO(str(args.weights), device="cpu", smooth_transitions=False,
                          target_bits=bits or 4, allocation_policy="adaptive" if name.startswith("adaptive") else "uniform").float().eval()
             if bits is not None:
+                # Fit only on detached complexity values from the disjoint
+                # calibration prefix, with quantization disabled for this pass.
+                if name.startswith("adaptive_bias"):
+                    fit_used, samples = [], {}
+                    for i, batch in enumerate(loader(args.calibration_images)):
+                        if i >= args.calibration_count:
+                            break
+                        fit_used.extend(int(Path(f).stem) for f in batch["im_file"])
+                        _, aux = q(batch["img"].float()/255., quantize=False)
+                        for level, value in logits_by_level(q, aux).items():
+                            samples.setdefault(level, []).append(value)
+                    if fit_used != cal_ids:
+                        raise ValueError("mapper calibration IDs differ")
+                    logits = {k:torch.cat(vals) for k, vals in samples.items()}
+                    delta, achieved = fit_bias(logits, target=4.)
+                    q.bit_mapper.mapping_network[-2].bias.add_(delta)
+                    fitted = dict(ids=fit_used, bias_offset=delta, fitted_policy_mean=achieved,
+                                  before=summarize(logits), after=summarize({k:x+delta for k,x in logits.items()}))
                 # InfiniteDataLoader retains its iterator after early termination.
                 # A fresh loader per arm guarantees the identical prefix. Verify
                 # actual IDs rather than just reading the expected dataset order.
@@ -125,7 +150,17 @@ def main(argv=None):
             if q is None:
                 raw = reference(x)
             else:
-                raw, aux = q(x, quantize=bits is not None)
+                if name == "adaptive_bias_shuffled":
+                    (raw_ref, aux_ref), (raw, aux) = q.paired_shuffle_forward(x)
+                    for a,b in zip(aux_ref["bit_map"], aux["bit_map"]):
+                        assert torch.equal(a.flatten().sort().values,b.flatten().sort().values)
+                    diagnostic_aux=aux_ref
+                else:
+                    raw, aux = q(x, quantize=bits is not None)
+                    diagnostic_aux=aux
+                if name.startswith("adaptive"):
+                    for k,value in logits_by_level(q, diagnostic_aux).items():
+                        logit_records.setdefault(k, []).append(value)
                 if bits is not None:
                     diag.update(aux)
                 else:
@@ -153,7 +188,8 @@ def main(argv=None):
             input_digest_sha256=hash_stream.hexdigest(), observed_calibration_ids=used if bits is not None else [],
             detections=len(records), converted_targets=sum(len(t) for t in targets),
             raw_max_abs_vs_direct=max_diff if name=="repo_fp32_bypass" else None,
-            tile_histogram=dict(hist), bit_diagnostics=diagnostics)
+            tile_histogram=dict(hist), bit_diagnostics=diagnostics, mapper_calibration=fitted,
+            validation_logits=summarize({k:torch.cat(v) for k,v in logit_records.items()}))
         (args.out/"results.json").write_text(json.dumps(results, indent=2)+"\n")
         print(name, original, dict(hist), flush=True)
     if len({m["input_digest_sha256"] for m in results["modes"].values()}) != 1:
